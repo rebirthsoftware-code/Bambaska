@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Keep Tailwind from scanning the vendored skill docs for class names. */
+@source not "../../.claude";
+
 @theme {
   --color-cream-50: #fdfbf6;
   --color-cream-100: #fbf6ec;
