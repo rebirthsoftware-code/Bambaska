@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
-import { Reveal } from "@/components/Reveal";
 import {
   InstagramIcon,
   MailIcon,
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
   description: `Bambaşka Waffle iletişim: ${site.address}. Telefon ${site.phone}.`,
 };
 
-const cards = [
+const rows = [
   {
     icon: MapPinIcon,
     label: "Adres",
@@ -43,7 +42,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="İletişim"
         title={
           <>
             Bizimle <em className="italic text-gold-300">iletişime</em> geçin.
@@ -55,59 +53,71 @@ export default function ContactPage() {
 
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {cards.map((c, i) => (
-              <Reveal key={c.label} delay={i * 80}>
-                <a
-                  href={c.href}
-                  target={c.external ? "_blank" : undefined}
-                  rel={c.external ? "noreferrer" : undefined}
-                  className="group flex h-full flex-col rounded-3xl bg-cream-50 p-6 shadow-card ring-1 ring-forest-800/5 transition hover:-translate-y-1 hover:shadow-soft"
-                >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-forest-800 text-gold-300">
-                    <c.icon className="h-5 w-5" />
-                  </span>
-                  <span className="mt-6 text-[11px] font-bold uppercase tracking-[0.22em] text-caramel-500">
-                    {c.label}
-                  </span>
-                  <span className="mt-2 break-words text-[15px] leading-relaxed text-ink-900 group-hover:text-forest-800">
-                    {c.value}
-                  </span>
-                </a>
-              </Reveal>
-            ))}
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+            <div>
+              <h2 className="text-balance font-display text-3xl text-forest-800 sm:text-4xl">
+                Bize ulaşın.
+              </h2>
+              <dl className="mt-8 divide-y divide-forest-800/15 border-y border-forest-800/15">
+                {rows.map((r) => (
+                  <div
+                    key={r.label}
+                    className="grid grid-cols-[2.75rem_1fr] items-start gap-x-4 py-5"
+                  >
+                    <span className="row-span-2 flex h-11 w-11 items-center justify-center rounded-full bg-forest-800 text-gold-300">
+                      <r.icon className="h-5 w-5" />
+                    </span>
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.2em] text-caramel-600">
+                      {r.label}
+                    </dt>
+                    <dd className="mt-1 min-w-0 text-[17px] leading-snug text-ink-900">
+                      <a
+                        href={r.href}
+                        target={r.external ? "_blank" : undefined}
+                        rel={r.external ? "noreferrer" : undefined}
+                        className="[overflow-wrap:anywhere] underline-offset-4 hover:text-forest-800 hover:underline"
+                      >
+                        {r.value}
+                      </a>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href={site.mapsLink} external variant="forest">
+                  Yol Tarifi
+                </Button>
+                <Button href={site.phoneHref} variant="outline" arrow={false}>
+                  Hemen Ara
+                </Button>
+              </div>
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-forest-800/10">
+              <iframe
+                src={site.mapsEmbed}
+                title="Bambaşka Waffle konumu"
+                width="100%"
+                height="100%"
+                style={{ border: 0, display: "block", minHeight: 460 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
           </div>
 
-          <Reveal
-            delay={200}
-            className="mt-10 overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-forest-800/10"
-          >
-            <iframe
-              src={site.mapsEmbed}
-              title="Bambaşka Waffle konumu"
-              width="100%"
-              height="480"
-              style={{ border: 0, display: "block" }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </Reveal>
-
-          <Reveal
-            delay={250}
-            className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl bg-forest-800 p-8 text-cream-100 sm:flex-row sm:items-center"
-          >
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-forest-800 p-8 text-cream-100 sm:flex-row sm:items-center sm:p-10">
             <div>
-              <h2 className="font-display text-2xl">
+              <h2 className="font-display text-2xl sm:text-3xl">
                 Franchise hakkında mı konuşmak istiyorsunuz?
               </h2>
-              <p className="mt-2 text-sm text-cream-100/70">
-                Başvuru formunu doldurun, ekibimiz sizi arasın.
+              <p className="mt-2 text-cream-100/75">
+                Başvuru formunu doldurun, ekibimiz sizinle iletişime geçsin.
               </p>
             </div>
             <Button href="/franchise">Başvuru Formu</Button>
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

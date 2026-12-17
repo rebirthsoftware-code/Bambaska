@@ -18,10 +18,6 @@ export function BoxFeature() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="order-2 lg:order-1">
           <Reveal>
-            <p className="mb-4 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-caramel-500">
-              <span className="h-px w-8 bg-current" aria-hidden />
-              Paylaşmalık
-            </p>
             <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
               Bambaşka Box: masaya gelen{" "}
               <em className="italic text-caramel-500">en keyifli</em> kutu.
@@ -52,7 +48,7 @@ export function BoxFeature() {
             <p className="font-display text-2xl text-forest-800">₺1.350</p>
           </Reveal>
         </div>
-        <Reveal delay={80} className="order-1 lg:order-2">
+        <Reveal variant="unveil" delay={80} className="order-1 lg:order-2">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft sm:aspect-square lg:aspect-[4/5]">
             <Image
               src="/images/menu/bambaska-box.webp"

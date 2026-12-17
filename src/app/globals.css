@@ -125,7 +125,27 @@ body {
   transform: none;
 }
 
+/* Image unveil: the frame opens from an inset clip. The end state uses a
+   negative inset so the element's own shadow is not clipped. */
+.js .reveal-unveil {
+  opacity: 0;
+  clip-path: inset(7% 7% 7% 7% round 2rem);
+  transition:
+    clip-path 1.1s var(--ease-out-strong),
+    opacity 0.5s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js .reveal-unveil.is-visible {
+  opacity: 1;
+  clip-path: inset(-80px -80px -80px -80px round 2rem);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .reveal-unveil {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
   .reveal {
     opacity: 1;
     transform: none;

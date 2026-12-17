@@ -24,7 +24,7 @@ const rights = [
 export default function KvkkPage() {
   return (
     <>
-      <PageHero eyebrow="KVKK" title="Aydınlatma Metni" compact />
+      <PageHero title="Aydınlatma Metni" compact />
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-8 lg:py-24 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:text-forest-800 [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-ink-700">
         <p>
           Bambaşka Waffle olarak, kişisel verilerinizin güvenliği konusuna azami

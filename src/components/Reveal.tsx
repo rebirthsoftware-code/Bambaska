@@ -7,6 +7,8 @@ type Props = {
   className?: string;
   delay?: number;
   as?: ElementType;
+  /** "unveil" opens an image from an inset clip; "fade" is the plain rise. */
+  variant?: "fade" | "unveil";
 };
 
 /** Fades content in when it scrolls into view. Purely additive: content is visible without JS. */
@@ -15,6 +17,7 @@ export function Reveal({
   className = "",
   delay = 0,
   as: Tag = "div",
+  variant = "fade",
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
 
@@ -43,7 +46,7 @@ export function Reveal({
   return (
     <Tag
       ref={ref}
-      className={`reveal ${className}`}
+      className={`${variant === "unveil" ? "reveal-unveil" : "reveal"} ${className}`}
       style={{ ["--reveal-delay" as string]: `${delay}ms` }}
     >
       {children}

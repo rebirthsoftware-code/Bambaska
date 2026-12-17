@@ -14,7 +14,6 @@ export default function MenuPage() {
   return (
     <>
       <PageHero
-        eyebrow="Menü"
         title={
           <>
             Tatlı bir <em className="italic text-gold-300">seçim</em> yapın.

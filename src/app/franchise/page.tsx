@@ -11,22 +11,19 @@ export const metadata: Metadata = {
     "Kendi şehrinde bir Bambaşka Waffle açmak ister misin? Franchise başvuru formunu doldur, seninle iletişime geçelim.",
 };
 
-const perks = [
+/** Facts taken from the brand's own story; nothing here promises terms or support. */
+const facts = [
   {
-    title: "Kanıtlanmış reçeteler",
-    text: "2019'dan beri geliştirilen, misafirlerin tekrar tekrar geldiği özgün bir menü.",
+    title: "2019'dan beri Karabük'te",
+    text: "Kaliteyi lezzetle buluşturma yolculuğu 2019'da başladı.",
   },
   {
-    title: "Güçlü marka kimliği",
-    text: "Altın ve yeşil tonlarıyla akılda kalan, sosyal medyada paylaşılan bir konsept.",
+    title: "Özgün bir menü",
+    text: "Kendi reçeteleriyle tasarlanmış, Karabük'ün ilk geniş ürün yelpazeli waffle menüsü.",
   },
   {
-    title: "Kurulum ve eğitim desteği",
-    text: "Mekân tasarımından ürün standartlarına kadar açılış sürecinde yanınızdayız.",
-  },
-  {
-    title: "Sürekli iletişim",
-    text: "Operasyon, tedarik ve pazarlama konularında düzenli destek.",
+    title: "Tanınan bir mekân dili",
+    text: "Orman yeşili, altın detaylar, mermer masalar ve sıcak ışık.",
   },
 ];
 
@@ -34,14 +31,13 @@ export default function FranchisePage() {
   return (
     <>
       <PageHero
-        eyebrow="Franchising"
         title={
           <>
             Bu heyecana <em className="italic text-gold-300">sen de</em> ortak
             ol.
           </>
         }
-        description="Formu doldur, ekibimiz en kısa sürede seninle iletişime geçsin. Tüm başvurular gizli tutulur."
+        description="Formu doldur, ekibimiz seninle iletişime geçsin."
         image="/images/hero/collage.webp"
         compact
       />
@@ -54,26 +50,18 @@ export default function FranchisePage() {
                 Neden Bambaşka Waffle?
               </h2>
             </Reveal>
-            <ul className="mt-8 space-y-6">
-              {perks.map((p, i) => (
-                <Reveal
-                  key={p.title}
-                  delay={i * 80}
-                  as="li"
-                  className="flex gap-4"
-                >
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-400 font-display text-sm text-forest-900">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-forest-800">{p.title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-500">
-                      {p.text}
-                    </p>
-                  </div>
-                </Reveal>
+            <dl className="mt-8 divide-y divide-forest-800/15 border-y border-forest-800/15">
+              {facts.map((f) => (
+                <div key={f.title} className="py-5">
+                  <dt className="font-display text-xl text-forest-800">
+                    {f.title}
+                  </dt>
+                  <dd className="mt-1.5 text-pretty text-[15px] leading-relaxed text-ink-500">
+                    {f.text}
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
             <Reveal
               delay={300}
               className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl shadow-card"

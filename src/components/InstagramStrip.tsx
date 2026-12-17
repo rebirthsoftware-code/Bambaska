@@ -18,10 +18,6 @@ export function InstagramStrip() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-caramel-500">
-              <span className="h-px w-8 bg-current" aria-hidden />
-              Instagram
-            </p>
             <h2 className="mt-3 font-display text-3xl text-forest-800 sm:text-4xl">
               {site.instagramHandle}
             </h2>

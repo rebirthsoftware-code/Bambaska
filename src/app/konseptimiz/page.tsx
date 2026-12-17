@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
+import { Logo } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Logo } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "Konseptimiz",
   description:
-    "Bambaşka Waffle'ın sıcak, modern ve samimi mekân konsepti. Mekân görselleri ve franchise için konsept detayları.",
+    "Bambaşka Waffle'ın sıcak, modern ve samimi mekân konsepti ve mekân görselleri.",
 };
 
 const gallery = [
@@ -26,78 +26,77 @@ const gallery = [
   { src: "/images/mekan/mekan-4.webp", alt: "Tatlı vitrini ve servis bankosu" },
 ];
 
-const pillars = [
+/** What a visitor can see in the room; no claims beyond the photographs. */
+const details = [
   {
-    title: "Işık",
-    text: "Sıcak tonlu aydınlatma ve kemerli nişler, her saatte fotoğraf çekilesi bir atmosfer yaratır.",
+    term: "Işık",
+    text: "Sıcak tonlu aydınlatma ve içten ışıklı kemerli nişler.",
   },
   {
-    title: "Malzeme",
-    text: "Mermer masa yüzeyleri, altın metal detaylar ve doğal ahşap sandalyeler.",
+    term: "Malzeme",
+    text: "Mermer masa yüzeyleri, altın metal detaylar, ahşap sandalyeler.",
   },
   {
-    title: "Renk",
-    text: "Koyu orman yeşili ve altın; krem ve pudra pembesiyle dengelenir.",
+    term: "Renk",
+    text: "Orman yeşili ve altın; krem ve pudra pembesiyle dengeli.",
   },
-  {
-    title: "Akış",
-    text: "Vitrin ön planda, oturma alanları rahat; hem hızlı servis hem uzun sohbetler için.",
-  },
+  { term: "Vitrin", text: "Girişte tatlı vitrini ve açık servis bankosu." },
 ];
 
 export default function ConceptPage() {
   return (
     <>
       <PageHero
-        eyebrow="Konseptimiz"
         title={
           <>
             Sıcak, modern, <em className="italic text-gold-300">samimi</em>.
           </>
         }
-        description="Bambaşka Waffle'ın rahat atmosferinde hem çalışabilir hem de taze waffle'larımızı deneyimleyebilirsiniz. Mekânımızı yakından görün."
+        description="Bambaşka Waffle'ın rahat ve sıcak atmosferinde hem çalışabilir hem de taze waffle'larımızı deneyimleyebilirsiniz."
         image="/images/mekan/mekan-2.webp"
         imageAlt="Bambaşka Waffle mekân içi"
       />
 
       <section className="py-24 lg:py-32">
-        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-          <Reveal className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-24">
+          <div className="relative">
+            <Reveal
+              variant="unveil"
+              className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft"
+            >
               <Image
                 src="/images/hero/concept.webp"
-                alt="Bambaşka Waffle konsept görseli"
+                alt="Camdaki altın BW logosunun ardından mekân"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />
-            </div>
+            </Reveal>
             <div className="absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl bg-forest-800 px-6 py-4 text-gold-300 shadow-soft">
               <Logo variant="heart" className="h-10 w-12" />
               <span className="font-display text-lg italic">Sen Başkasın</span>
             </div>
-          </Reveal>
+          </div>
           <div>
             <SectionHeading
-              eyebrow="Bu heyecana sen de ortak ol"
               title="Bir waffle dükkânından fazlası."
-              description="Konseptimiz; ürünün tazeliği kadar mekânın hissini de önemser. Her şube aynı sıcaklığı, aynı ışığı ve aynı kaliteyi taşır."
+              description="Konseptimiz, tabaktaki lezzet kadar mekânın hissini de önemser."
             />
-            <Reveal delay={150} className="mt-10 grid gap-5 sm:grid-cols-2">
-              {pillars.map((p) => (
+            <dl className="mt-10 divide-y divide-forest-800/15 border-y border-forest-800/15">
+              {details.map((d) => (
                 <div
-                  key={p.title}
-                  className="rounded-2xl border border-forest-800/10 bg-cream-50 p-5"
+                  key={d.term}
+                  className="grid gap-1 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
                 >
-                  <h3 className="font-display text-xl text-forest-800">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-500">
-                    {p.text}
-                  </p>
+                  <dt className="font-display text-xl text-forest-800">
+                    {d.term}
+                  </dt>
+                  <dd className="text-pretty text-[15px] leading-relaxed text-ink-500 sm:text-base">
+                    {d.text}
+                  </dd>
                 </div>
               ))}
-            </Reveal>
+            </dl>
           </div>
         </div>
       </section>
@@ -105,20 +104,19 @@ export default function ConceptPage() {
       <section className="bg-cream-200 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
-            align="center"
-            eyebrow="Mekân Görselleri"
-            title="İçeriden kareler."
+            title="Mekân görselleri."
+            description="Büyütmek için bir fotoğrafa dokunun."
           />
-          <div className="mt-14">
+          <div className="mt-12 lg:mt-14">
             <Gallery images={gallery} />
           </div>
         </div>
       </section>
 
       <section className="relative overflow-hidden bg-forest-800 py-24 text-cream-100 lg:py-32">
-        <div className="waffle-grid absolute inset-0 opacity-30" aria-hidden />
+        <div className="waffle-grid absolute inset-0 opacity-25" aria-hidden />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
-          <Reveal className="mx-auto w-full max-w-xs">
+          <div className="mx-auto w-full max-w-xs">
             <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-gold-400/20">
               <video
                 className="h-full w-full object-cover"
@@ -133,20 +131,24 @@ export default function ConceptPage() {
                 Tarayıcınız bu videoyu desteklemiyor.
               </video>
             </div>
-          </Reveal>
+          </div>
           <div>
             <SectionHeading
               tone="dark"
-              eyebrow="Mekânın Tadını Çıkartın"
-              title="Kendi şehrinizde bir Bambaşka Waffle hayal edin."
-              description="Franchise başvurusu bırakın; konsept, kurulum ve ürün standartları konusunda sizinle birlikte çalışalım."
+              title={
+                <>
+                  Bu heyecana <em className="italic text-gold-300">sen de</em>{" "}
+                  ortak ol.
+                </>
+              }
+              description="Kendi şehrinizde bir Bambaşka Waffle açmak isterseniz başvurunuzu bırakın, sizinle iletişime geçelim."
             />
-            <Reveal delay={150} className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <Button href="/franchise">Franchise Başvurusu</Button>
               <Button href="/iletisim" variant="outline-light" arrow={false}>
                 İletişim
               </Button>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
