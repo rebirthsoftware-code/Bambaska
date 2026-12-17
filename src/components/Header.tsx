@@ -10,7 +10,8 @@ export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const onDark = pathname === "/" || pathname === "/hakkimizda";
+  // Only the About page opens on a full-bleed photograph.
+  const onDark = pathname === "/hakkimizda";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,7 +27,9 @@ export function Header() {
     };
   }, [open]);
 
-  const solid = (scrolled || !onDark) && !open;
+  const solid = scrolled && !open;
+  // Cream/gold text over the dark photo hero or the open drawer; forest elsewhere.
+  const lightText = open || (onDark && !solid);
 
   return (
     <>
@@ -34,9 +37,9 @@ export function Header() {
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           solid
             ? "bg-cream-100/85 text-forest-800 shadow-[0_1px_0_0_rgb(28_26_21/0.06)] backdrop-blur-xl"
-            : open
+            : lightText
               ? "bg-transparent text-gold-300"
-              : "bg-transparent text-gold-400"
+              : "bg-transparent text-forest-800"
         }`}
       >
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
@@ -57,12 +60,12 @@ export function Header() {
                   href={item.href}
                   className={`relative rounded-full px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.18em] transition-colors ${
                     active
-                      ? solid
-                        ? "text-forest-800"
-                        : "text-gold-300"
-                      : solid
-                        ? "text-ink-500 hover:text-forest-800"
-                        : "text-cream-100/80 hover:text-gold-300"
+                      ? lightText
+                        ? "text-gold-300"
+                        : "text-forest-800"
+                      : lightText
+                        ? "text-cream-100/80 hover:text-gold-300"
+                        : "text-ink-700 hover:text-forest-800"
                   }`}
                 >
                   {item.label}
@@ -80,16 +83,16 @@ export function Header() {
           <div className="hidden items-center gap-3 lg:flex">
             <a
               href={site.phoneHref}
-              className={`text-[13px] font-semibold tracking-wide ${solid ? "text-ink-700" : "text-cream-100/90"}`}
+              className={`text-[13px] font-semibold tracking-wide ${lightText ? "text-cream-100/90" : "text-ink-700"}`}
             >
               {site.phone}
             </a>
             <Link
               href="/franchise"
               className={`rounded-full px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.16em] transition-all hover:-translate-y-0.5 ${
-                solid
-                  ? "bg-forest-800 text-gold-300 hover:bg-forest-700"
-                  : "bg-gold-400 text-forest-900 hover:bg-gold-300"
+                lightText
+                  ? "bg-gold-400 text-forest-900 hover:bg-gold-300"
+                  : "bg-forest-800 text-gold-300 hover:bg-forest-700"
               }`}
             >
               Franchise Ol

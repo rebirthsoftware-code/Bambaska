@@ -14,8 +14,8 @@ export function Footer() {
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream-100/70">
               {site.description}
             </p>
-            <p className="mt-6 font-display text-2xl italic text-gold-300">
-              Sen Başkasın.
+            <p className="mt-6 font-script text-5xl leading-none text-honey-300">
+              Sen Başkasın
             </p>
           </div>
 

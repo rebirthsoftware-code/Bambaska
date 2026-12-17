@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/Accent";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
@@ -49,7 +50,7 @@ export default function ConceptPage() {
       <PageHero
         title={
           <>
-            Sıcak, modern, <em className="italic text-gold-300">samimi</em>.
+            Sıcak, modern, <Accent>samimi</Accent>.
           </>
         }
         description="Bambaşka Waffle'ın rahat ve sıcak atmosferinde hem çalışabilir hem de taze waffle'larımızı deneyimleyebilirsiniz."
@@ -137,8 +138,7 @@ export default function ConceptPage() {
               tone="dark"
               title={
                 <>
-                  Bu heyecana <em className="italic text-gold-300">sen de</em>{" "}
-                  ortak ol.
+                  Bu heyecana <Accent tone="dark">sen de</Accent> ortak ol.
                 </>
               }
               description="Kendi şehrinizde bir Bambaşka Waffle açmak isterseniz başvurunuzu bırakın, sizinle iletişime geçelim."

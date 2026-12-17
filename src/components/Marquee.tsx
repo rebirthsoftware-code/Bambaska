@@ -14,7 +14,7 @@ export function Marquee({ dark = false }: { dark?: boolean }) {
     <div
       className={`relative overflow-hidden border-y py-5 ${
         dark
-          ? "border-gold-400/20 bg-forest-900 text-gold-300"
+          ? "border-forest-900 bg-forest-800 text-honey-300"
           : "border-forest-800/10 bg-cream-200 text-forest-800"
       }`}
       aria-hidden
@@ -25,8 +25,12 @@ export function Marquee({ dark = false }: { dark?: boolean }) {
             key={i}
             className="flex items-center gap-10 font-display text-xl italic sm:text-2xl"
           >
-            {w}
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold-400" />
+            {w === "Sen Başkasın" ? (
+              <span className="script not-italic">{w}</span>
+            ) : (
+              w
+            )}
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-honey-400" />
           </span>
         ))}
       </div>

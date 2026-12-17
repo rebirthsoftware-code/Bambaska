@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/Accent";
 import Image from "next/image";
 import { FranchiseForm } from "@/components/FranchiseForm";
 import { PageHero } from "@/components/PageHero";
@@ -33,12 +34,11 @@ export default function FranchisePage() {
       <PageHero
         title={
           <>
-            Bu heyecana <em className="italic text-gold-300">sen de</em> ortak
-            ol.
+            Bu heyecana <Accent>sen de</Accent> ortak ol.
           </>
         }
         description="Formu doldur, ekibimiz seninle iletişime geçsin."
-        image="/images/hero/collage.webp"
+        image="/images/mekan/mekan-1.webp"
         compact
       />
 

@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { Accent } from "./Accent";
 import { Button } from "./Button";
+import { Logo } from "./Logo";
 
 function Chip({
   src,
@@ -11,7 +13,7 @@ function Chip({
   zoom?: number;
 }) {
   return (
-    <span className="relative mx-[0.12em] inline-block h-[0.78em] w-[1.7em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline ring-1 ring-gold-400/40">
+    <span className="relative mx-[0.12em] inline-block h-[0.78em] w-[1.7em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline ring-2 ring-cream-50 shadow-card">
       <Image
         src={src}
         alt=""
@@ -34,8 +36,12 @@ function Chip({
  */
 export function IngredientStatement() {
   return (
-    <section className="relative overflow-hidden bg-forest-800 py-24 text-cream-100 lg:py-36">
-      <div className="waffle-grid absolute inset-0 opacity-25" aria-hidden />
+    <section className="relative overflow-hidden bg-honey-200 py-24 text-forest-800 lg:py-36">
+      <div className="waffle-pockets absolute inset-0" aria-hidden />
+      <Logo
+        variant="heart"
+        className="pointer-events-none absolute -right-16 -top-10 h-80 w-96 rotate-12 text-honey-300/70"
+      />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <p className="max-w-6xl text-balance font-display text-[clamp(2.1rem,5.4vw,4.75rem)] leading-[1.14] tracking-tight">
           Üstünde ne mi var?{" "}
@@ -44,7 +50,7 @@ export function IngredientStatement() {
             focus="40% 62%"
             zoom={3}
           />{" "}
-          <em className="italic text-gold-300">Belçika çikolatası,</em>{" "}
+          <Accent>Belçika çikolatası,</Accent>{" "}
           <Chip
             src="/images/menu/fistik-ruyasi-waffle.webp"
             focus="55% 52%"
@@ -59,11 +65,13 @@ export function IngredientStatement() {
           mevsim meyveleri.
         </p>
         <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-xl text-pretty text-base leading-relaxed text-cream-100/75 sm:text-lg">
+          <p className="max-w-xl text-pretty text-base leading-relaxed text-ink-700 sm:text-lg">
             Sütlü ve fildişi çikolata, bitter sos, muz, kivi, çilek ve file
             fındık. Hangisini seveceğinize siz karar verin.
           </p>
-          <Button href="/menu#waffle">Waffle&rsquo;lara bak</Button>
+          <Button href="/menu#waffle" variant="forest">
+            Waffle&rsquo;lara bak
+          </Button>
         </div>
       </div>
     </section>

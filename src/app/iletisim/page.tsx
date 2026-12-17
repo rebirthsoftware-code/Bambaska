@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/Accent";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
 import {
@@ -44,7 +45,7 @@ export default function ContactPage() {
       <PageHero
         title={
           <>
-            Bizimle <em className="italic text-gold-300">iletişime</em> geçin.
+            Bizimle <Accent>iletişime</Accent> geçin.
           </>
         }
         description="Sorularınız, önerileriniz ya da sadece merhaba demek için. Karabük 100. Yıl'da kapımız açık."

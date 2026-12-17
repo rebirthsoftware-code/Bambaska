@@ -17,6 +17,16 @@ export const site = {
   mapsLink:
     "https://www.google.com/maps/search/?api=1&query=Bamba%C5%9Fka+Waffle+Karab%C3%BCk",
   foundedYear: 2019,
+  /**
+   * Story-format (9:16) video shown in the home page hero. To change it, put the
+   * new file in public/video and point `src` (and a still `poster`) at it.
+   */
+  heroVideo: {
+    src: "/video/hero.mp4",
+    poster: "/video/hero-poster.webp",
+    label:
+      "Bambaşka Waffle: tabela, mekân ve çikolatalı waffle bowl hazırlanışı",
+  },
 } as const;
 
 export const nav = [

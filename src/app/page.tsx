@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Accent } from "@/components/Accent";
 import { BoxFeature } from "@/components/BoxFeature";
 import { Button } from "@/components/Button";
 import { CategoryBento } from "@/components/CategoryBento";
+import { HeroVideo } from "@/components/HeroVideo";
 import { IngredientStatement } from "@/components/IngredientStatement";
 import { InstagramStrip } from "@/components/InstagramStrip";
 import { Marquee } from "@/components/Marquee";
@@ -10,6 +12,7 @@ import { Parallax } from "@/components/Parallax";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SignatureShowcase } from "@/components/SignatureShowcase";
+import { Sticker } from "@/components/Sticker";
 import {
   ArrowIcon,
   InstagramIcon,
@@ -22,97 +25,85 @@ import { site } from "@/data/site";
 export default function HomePage() {
   return (
     <>
-      {/* ───────────── Hero ───────────── */}
-      <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-forest-900 text-cream-100">
-        <div className="hero-zoom absolute inset-0">
-          <Image
-            src="/images/hero/waffle.webp"
-            alt="Belçika çikolatalı, çilekli Bambaşka waffle"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[62%_center] sm:object-[70%_center]"
-          />
-        </div>
+      {/* ───────────── Hero: words and a story-format video, on honey ───────────── */}
+      <section className="relative isolate overflow-hidden bg-honey-100 text-forest-800">
         <div
-          className="absolute inset-0 bg-gradient-to-t from-forest-900 via-forest-900/45 to-forest-900/15"
+          className="waffle-pockets absolute inset-0 [mask-image:radial-gradient(90%_80%_at_75%_40%,black_20%,transparent_75%)]"
           aria-hidden
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-forest-900/85 via-forest-900/35 to-transparent"
+          className="absolute right-[-10%] top-[8%] h-[80%] w-[70%] bg-[radial-gradient(closest-side,rgb(233_178_61/0.55),transparent)] lg:right-[-4%] lg:w-[58%]"
           aria-hidden
         />
 
-        <Image
-          src="/images/brand/waffle-float-1.webp"
-          alt=""
-          width={1100}
-          height={817}
-          priority
-          className="rise animate-float pointer-events-none absolute -right-12 top-[14%] w-[46vw] max-w-[520px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)] sm:-right-6 sm:top-[12%] [--d:500ms] [--float-rotate:-6deg]"
-        />
-        <Image
-          src="/images/brand/waffle-float-2.webp"
-          alt=""
-          width={1100}
-          height={1100}
-          className="rise animate-float-slow pointer-events-none absolute -bottom-10 -left-16 hidden w-[30vw] max-w-[400px] drop-shadow-[0_30px_40px_rgba(0,0,0,0.5)] md:block [--d:700ms] [--float-rotate:8deg]"
-        />
-
-        <div className="relative mx-auto w-full max-w-7xl px-5 pb-10 pt-40 sm:px-8 lg:pb-14">
-          <h1 className="max-w-4xl font-display text-[clamp(3rem,9vw,6rem)] leading-[0.98] tracking-tight">
-            <span className="rise block [--d:120ms]">Her lokmada</span>
-            <span className="rise block [--d:240ms]">
-              <em className="shine font-normal italic text-gold-300">
-                bambaşka
-              </em>{" "}
-              bir
-            </span>
-            <span className="rise block [--d:360ms]">mutluluk.</span>
-          </h1>
-          <p className="rise mt-7 max-w-xl text-pretty text-base leading-relaxed text-cream-100/85 sm:text-lg [--d:520ms]">
-            Taptaze pişen waffle, Belçika çikolatası ve sıcacık bir atmosfer.{" "}
-            {site.foundedYear}&rsquo;dan beri Karabük&rsquo;te.
-          </p>
-          <div className="rise mt-9 flex flex-wrap items-center gap-4 [--d:660ms]">
-            <Button href="/menu">Menüyü Keşfet</Button>
-            <Button href="/franchise" variant="outline-light" arrow={false}>
-              Franchise Ol
-            </Button>
+        <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-6 px-5 pb-10 pt-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-14 lg:pt-28">
+          {/* The story video */}
+          <div className="relative order-2 mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none">
+            <div className="relative lg:ml-auto lg:mr-[8%] lg:w-[min(46svh,400px)]">
+              <HeroVideo
+                src={site.heroVideo.src}
+                poster={site.heroVideo.poster}
+                label={site.heroVideo.label}
+                className="rise rotate-2 [--d:240ms]"
+              />
+              <Sticker className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]" />
+            </div>
           </div>
 
-          {/* Where and how to reach us, instead of a decorative kicker */}
-          <div className="rise mt-14 flex flex-col gap-3 border-t border-cream-100/20 pt-6 text-sm text-cream-100/85 sm:flex-row sm:items-center sm:gap-10 [--d:820ms]">
-            <a
-              href={site.mapsLink}
-              target="_blank"
-              rel="noreferrer"
-              className="group inline-flex items-center gap-2.5 hover:text-gold-300"
-            >
-              <MapPinIcon className="h-4 w-4 shrink-0 text-gold-400" />
-              {site.addressShort}
-            </a>
-            <a
-              href={site.phoneHref}
-              className="inline-flex items-center gap-2.5 tabular-nums hover:text-gold-300"
-            >
-              <PhoneIcon className="h-4 w-4 shrink-0 text-gold-400" />
-              {site.phone}
-            </a>
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 hover:text-gold-300"
-            >
-              <InstagramIcon className="h-4 w-4 shrink-0 text-gold-400" />
-              {site.instagramHandle}
-            </a>
+          {/* The words */}
+          <div className="order-1">
+            <h1 className="max-w-xl font-display text-[clamp(2.9rem,8vw,5.6rem)] leading-[1] tracking-tight">
+              <span className="rise block [--d:80ms]">Her lokmada</span>
+              <span className="rise block [--d:200ms]">
+                <Accent>bambaşka</Accent> bir
+              </span>
+              <span className="rise block [--d:320ms]">mutluluk.</span>
+            </h1>
+            <p className="rise mt-6 max-w-md text-pretty text-base leading-relaxed text-ink-700 sm:text-lg [--d:460ms]">
+              Taptaze pişen waffle, Belçika çikolatası ve sıcacık bir atmosfer.{" "}
+              {site.foundedYear}&rsquo;dan beri Karabük&rsquo;te.
+            </p>
+            <div className="rise mt-8 flex flex-wrap items-center gap-3 [--d:580ms]">
+              <Button href="/menu" variant="forest">
+                Menüyü Keşfet
+              </Button>
+              <Button href="/menu#waffle" variant="outline" arrow={false}>
+                Waffle&rsquo;lar
+              </Button>
+            </div>
+
+            <div className="rise mt-10 flex flex-col gap-3 border-t border-forest-800/15 pt-6 text-sm text-ink-700 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 [--d:720ms]">
+              <a
+                href={site.mapsLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 hover:text-forest-800"
+              >
+                <MapPinIcon className="h-4 w-4 shrink-0 text-caramel-500" />
+                {site.addressShort}
+              </a>
+              <a
+                href={site.phoneHref}
+                className="inline-flex items-center gap-2.5 tabular-nums hover:text-forest-800"
+              >
+                <PhoneIcon className="h-4 w-4 shrink-0 text-caramel-500" />
+                {site.phone}
+              </a>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2.5 hover:text-forest-800"
+              >
+                <InstagramIcon className="h-4 w-4 shrink-0 text-caramel-500" />
+                {site.instagramHandle}
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <Marquee />
+      <Marquee dark />
 
       {/* ───────────── Signature showcase ───────────── */}
       <section className="py-24 lg:py-32">
@@ -253,8 +244,7 @@ export default function HomePage() {
         <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-10 px-5 py-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:py-32">
           <div className="max-w-2xl">
             <h2 className="text-balance font-display text-4xl leading-[1.05] text-cream-100 sm:text-5xl lg:text-6xl">
-              Bu heyecana <em className="italic text-gold-300">sen de</em> ortak
-              ol.
+              Bu heyecana <Accent tone="dark">sen de</Accent> ortak ol.
             </h2>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-cream-100/80 sm:text-lg">
               Kendi şehrinde bir Bambaşka Waffle açmak ister misin? Başvurunu

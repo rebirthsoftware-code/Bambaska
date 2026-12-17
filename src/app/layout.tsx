@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Birthstone, Manrope, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
@@ -9,6 +9,13 @@ const playfair = Playfair_Display({
   subsets: ["latin", "latin-ext"],
   variable: "--font-playfair",
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+const birthstone = Birthstone({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-birthstone",
   display: "swap",
 });
 
@@ -66,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${playfair.variable} ${manrope.variable} h-full`}
+      className={`${playfair.variable} ${manrope.variable} ${birthstone.variable} h-full`}
     >
       <head>
         {/* Marks that JS is running so scroll-reveal styles never hide content without it. */}

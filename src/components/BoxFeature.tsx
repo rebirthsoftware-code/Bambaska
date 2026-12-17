@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Accent } from "./Accent";
 import { Button } from "./Button";
 import { Reveal } from "./Reveal";
 
@@ -19,8 +20,7 @@ export function BoxFeature() {
         <div className="order-2 lg:order-1">
           <Reveal>
             <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
-              Bambaşka Box: masaya gelen{" "}
-              <em className="italic text-caramel-500">en keyifli</em> kutu.
+              Bambaşka Box: masaya gelen <Accent>en keyifli</Accent> kutu.
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-500 sm:text-lg">
               Dokuz bölme, tek kutu. Waffle, brownie ve çıtır profiterolün

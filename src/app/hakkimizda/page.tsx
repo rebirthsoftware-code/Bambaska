@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/Accent";
 import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Marquee } from "@/components/Marquee";
@@ -36,8 +37,7 @@ export default function AboutPage() {
         />
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 lg:pb-24">
           <h1 className="rise max-w-3xl text-balance font-display text-5xl leading-[1] tracking-tight sm:text-6xl lg:text-7xl [--d:80ms]">
-            Waffle dünyasında <em className="italic text-gold-300">yeni</em> bir
-            deneyim.
+            Waffle dünyasında <Accent tone="dark">yeni</Accent> bir deneyim.
           </h1>
         </div>
       </section>
@@ -86,8 +86,8 @@ export default function AboutPage() {
           <blockquote>
             <p className="text-balance font-display text-[clamp(1.9rem,4.2vw,3.5rem)] leading-[1.15] tracking-tight text-forest-800">
               Modern ve samimi ortamlarımızda, sadece waffle değil,{" "}
-              <em className="italic text-caramel-500">mutluluk da</em>{" "}
-              üretiyoruz. Sizi lezzetli bir deneyime davet ediyoruz.
+              <Accent>mutluluk da</Accent> üretiyoruz. Sizi lezzetli bir
+              deneyime davet ediyoruz.
             </p>
             <footer className="mt-8 text-sm font-semibold text-ink-500">
               Bambaşka Waffle, Karabük

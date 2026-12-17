@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Accent } from "@/components/Accent";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { PageHero } from "@/components/PageHero";
 import { categories } from "@/data/menu";
@@ -16,7 +17,7 @@ export default function MenuPage() {
       <PageHero
         title={
           <>
-            Tatlı bir <em className="italic text-gold-300">seçim</em> yapın.
+            Tatlı bir <Accent>seçim</Accent> yapın.
           </>
         }
         description="Her ürün kendi mutfağımızda, kendi reçetemizle, günlük taze hazırlanır."

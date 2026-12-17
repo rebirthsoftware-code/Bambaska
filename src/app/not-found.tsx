@@ -1,3 +1,4 @@
+import { Accent } from "@/components/Accent";
 import { Button } from "@/components/Button";
 
 export default function NotFound() {
@@ -9,7 +10,7 @@ export default function NotFound() {
           404
         </p>
         <h1 className="mt-4 font-display text-5xl sm:text-7xl">
-          Bu sayfa <em className="italic text-gold-300">bambaşka</em> bir yerde.
+          Bu sayfa <Accent tone="dark">bambaşka</Accent> bir yerde.
         </h1>
         <p className="mt-6 max-w-md text-cream-100/70">
           Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir. Tatlıya
