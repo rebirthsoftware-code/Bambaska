@@ -1,58 +1,49 @@
-import Image from "next/image";
-import { Accent } from "./Accent";
+import { lines } from "@/content/text";
+import { formatPrice } from "@/data/menu";
 import { Button } from "./Button";
+import { Pic } from "./Pic";
 import { Reveal } from "./Reveal";
+import { RichTitle } from "./RichTitle";
 
-const contents = [
-  "Waffle çubukları",
-  "Brownie cake",
-  "Çıtır profiterol",
-  "Mevsim meyveleri",
-  "File fındık",
-  "File Antep fıstığı",
-  "2 porsiyon çikolata",
-];
+type Props = { texts: Record<string, string>; image: string; price?: number };
 
-export function BoxFeature() {
+export function BoxFeature({ texts: t, image, price }: Props) {
   return (
     <section className="relative overflow-hidden bg-cream-200 py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="order-2 lg:order-1">
-          <Reveal>
-            <h2 className="font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
-              Bambaşka Box: masaya gelen <Accent>en keyifli</Accent> kutu.
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-ink-500 sm:text-lg">
-              Dokuz bölme, tek kutu. Waffle, brownie ve çıtır profiterolün
-              yanında taze meyveler ve daldırmak için iki porsiyon çikolata.
-              Arkadaşlarınızla paylaşmak için tasarlandı.
-            </p>
-          </Reveal>
-          <Reveal delay={120} className="mt-8 flex flex-wrap gap-2">
-            {contents.map((c) => (
-              <span
-                key={c}
+          <h2 className="text-balance font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
+            <RichTitle text={t["home.box.title"]} />
+          </h2>
+          <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-ink-500 sm:text-lg">
+            {t["home.box.desc"]}
+          </p>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {lines(t["home.box.items"]).map((item) => (
+              <li
+                key={item}
                 className="rounded-full border border-forest-800/15 bg-cream-50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest-800"
               >
-                {c}
-              </span>
+                {item}
+              </li>
             ))}
-          </Reveal>
-          <Reveal
-            delay={200}
-            className="mt-10 flex flex-wrap items-center gap-5"
-          >
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
             <Button href="/menu#waffle" variant="forest">
               Menüde Gör
             </Button>
-            <p className="font-display text-2xl text-forest-800">₺1.350</p>
-          </Reveal>
+            {price !== undefined && (
+              <p className="font-display text-2xl lining-nums tabular-nums text-forest-800">
+                {formatPrice(price)}
+              </p>
+            )}
+          </div>
         </div>
         <Reveal variant="unveil" delay={80} className="order-1 lg:order-2">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft sm:aspect-square lg:aspect-[4/5]">
-            <Image
-              src="/images/menu/bambaska-box.webp"
-              alt="Bambaşka Box: waffle, brownie, profiterol, meyveler ve çikolatalar"
+            <Pic
+              src={image}
+              alt="Bambaşka Box"
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"

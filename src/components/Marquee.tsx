@@ -1,14 +1,10 @@
-const words = [
-  "Taze Waffle",
-  "Belçika Çikolatası",
-  "Cheesecake",
-  "Çıtır Profiterol",
-  "Türk Kahvesi",
-  "Sen Başkasın",
-  "Karabük · 2019",
-];
-
-export function Marquee({ dark = false }: { dark?: boolean }) {
+export function Marquee({
+  words,
+  dark = false,
+}: {
+  words: string[];
+  dark?: boolean;
+}) {
   const row = [...words, ...words];
   return (
     <div

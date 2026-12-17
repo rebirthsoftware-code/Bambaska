@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Accent } from "@/components/Accent";
 import { Button } from "@/components/Button";
 import { PageHero } from "@/components/PageHero";
 import {
@@ -8,47 +7,55 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { site } from "@/data/site";
+import { RichTitle } from "@/components/RichTitle";
+import { getContent, resolveSite } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "İletişim",
-  description: `Bambaşka Waffle iletişim: ${site.address}. Telefon ${site.phone}.`,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent();
+  return {
+    title: "İletişim",
+    description: `Bambaşka Waffle iletişim: ${site.address}. Telefon ${site.phone}.`,
+  };
+}
 
-const rows = [
-  {
-    icon: MapPinIcon,
-    label: "Adres",
-    value: site.address,
-    href: site.mapsLink,
-    external: true,
-  },
-  {
-    icon: PhoneIcon,
-    label: "Telefon",
-    value: site.phone,
-    href: site.phoneHref,
-  },
-  { icon: MailIcon, label: "E-posta", value: site.email, href: site.emailHref },
-  {
-    icon: InstagramIcon,
-    label: "Instagram",
-    value: site.instagramHandle,
-    href: site.instagram,
-    external: true,
-  },
-];
+export default async function ContactPage() {
+  const content = await getContent();
+  const t = content.texts;
+  const site = resolveSite(content.site);
+  const rows = [
+    {
+      icon: MapPinIcon,
+      label: "Adres",
+      value: site.address,
+      href: site.mapsLink,
+      external: true,
+    },
+    {
+      icon: PhoneIcon,
+      label: "Telefon",
+      value: site.phone,
+      href: site.phoneHref,
+    },
+    {
+      icon: MailIcon,
+      label: "E-posta",
+      value: site.email,
+      href: site.emailHref,
+    },
+    {
+      icon: InstagramIcon,
+      label: "Instagram",
+      value: site.instagramHandle,
+      href: site.instagram,
+      external: true,
+    },
+  ];
 
-export default function ContactPage() {
   return (
     <>
       <PageHero
-        title={
-          <>
-            Bizimle <Accent>iletişime</Accent> geçin.
-          </>
-        }
-        description="Sorularınız, önerileriniz ya da sadece merhaba demek için. Karabük 100. Yıl'da kapımız açık."
+        title={<RichTitle text={t["contact.hero.title"]} />}
+        description={t["contact.hero.desc"]}
         compact
       />
 
@@ -57,7 +64,7 @@ export default function ContactPage() {
           <div className="grid gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <div>
               <h2 className="text-balance font-display text-3xl text-forest-800 sm:text-4xl">
-                Bize ulaşın.
+                {t["contact.list.title"]}
               </h2>
               <dl className="mt-8 divide-y divide-forest-800/15 border-y border-forest-800/15">
                 {rows.map((r) => (
@@ -111,11 +118,9 @@ export default function ContactPage() {
           <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl bg-forest-800 p-8 text-cream-100 sm:flex-row sm:items-center sm:p-10">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl">
-                Franchise hakkında mı konuşmak istiyorsunuz?
+                {t["contact.cta.title"]}
               </h2>
-              <p className="mt-2 text-cream-100/75">
-                Başvuru formunu doldurun, ekibimiz sizinle iletişime geçsin.
-              </p>
+              <p className="mt-2 text-cream-100/75">{t["contact.cta.desc"]}</p>
             </div>
             <Button href="/franchise">Başvuru Formu</Button>
           </div>

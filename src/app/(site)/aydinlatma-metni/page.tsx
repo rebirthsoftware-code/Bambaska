@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
-import { site } from "@/data/site";
+import { getContent, resolveSite } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "KVKK Aydınlatma Metni",
@@ -21,7 +21,8 @@ const rights = [
   "Kişisel verilerin kanuna aykırı işlenmesi nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme.",
 ];
 
-export default function KvkkPage() {
+export default async function KvkkPage() {
+  const site = resolveSite((await getContent()).site);
   return (
     <>
       <PageHero title="Aydınlatma Metni" compact />

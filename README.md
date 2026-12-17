@@ -22,12 +22,41 @@ Site <http://localhost:3000> adresinde açılır.
 
 ## Yapı
 
-- `src/app` — sayfalar (App Router): `/`, `/menu`, `/hakkimizda`, `/konseptimiz`, `/franchise`, `/iletisim`, `/aydinlatma-metni`
-- `src/components` — paylaşılan bileşenler (Header, Footer, ProductCard, Gallery, FranchiseForm…)
-- `src/data` — içerik: `menu.ts` (ürünler ve fiyatlar), `site.ts` (iletişim bilgileri, navigasyon), `cities.ts`
-- `public/images` — optimize edilmiş görseller (WebP), `public/video` — mekân videosu
+- `src/app/(site)` — herkese açık sayfalar: `/`, `/menu`, `/hakkimizda`, `/konseptimiz`, `/franchise`, `/iletisim`, `/aydinlatma-metni`
+- `src/app/admin` — yönetim paneli, `src/app/api/admin/upload` — panelin dosya yükleme ucu
+- `src/components` — paylaşılan bileşenler, `src/components/admin` — panelin düzenleyicileri
+- `src/content` — panelden düzenlenebilen alanların tanımı (`schema.ts`) ve varsayılan içerik
+- `src/data` — varsayılan menü, iletişim bilgileri ve navigasyon
+- `src/lib` — içerik deposu (`content.ts`, `github.ts`), oturum (`auth.ts`), ayarlar (`config.ts`)
+- `public/images`, `public/video` — varsayılan görseller ve videolar, `public/panel` — panelin uygulama simgeleri
 
-Menüyü güncellemek için `src/data/menu.ts` dosyasını düzenlemek yeterlidir.
+## Yönetim paneli
+
+Panel `/admin` adresindedir ve telefonda ana ekrana eklenip uygulama gibi açılabilir. Dört sekmesi vardır:
+
+- **Menü:** fiyatlar, ürünler, kategoriler, fotoğraflar, toplu zam, ürünü sitede gizleme
+- **Metinler:** bütün sayfalardaki başlık ve paragraflar
+- **Görseller:** sayfa görselleri, videolar, mekân galerisi, Instagram şeridi
+- **Bilgiler:** telefon, adres, e-posta, Instagram, harita
+
+### İçerik nerede durur?
+
+Panel her şeyi bu deponun `content` dalına yazar: `content.json` (menü, metinler, bilgiler) ve `media/` (yüklenen dosyalar). Dal ilk kayıtta kendiliğinden oluşur ve içindeki `vercel.json` sayesinde Vercel bu dal için derleme başlatmaz; yani kaydetmek derleme hakkı harcamaz. Site içeriği GitHub'dan okur ve önbelleğe alır; panelde kaydedince önbellek anında yenilenir.
+
+Yüklenen dosyalar jsDelivr üzerinden, kayıt anındaki commit'e sabitlenmiş bağlantılarla sunulur (`https://cdn.jsdelivr.net/gh/<depo>@<commit>/media/<dosya>`). Harici bir depolama servisi kullanılmaz.
+
+Panelden yükleme sınırı dosya başına 4 MB'dir (fotoğraflar tarayıcıda küçültülür). Daha büyük bir video için dosyayı depoya ekleyin ve paneldeki **Bağlantı** düğmesine GitHub bağlantısını yapıştırın; panel onu CDN bağlantısına çevirir.
+
+### Kurulum
+
+Vercel → Project → Settings → Environment Variables altında iki değişken tanımlayın, ardından yeniden yayınlayın:
+
+| Değişken         | Değer                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `ADMIN_PASSWORD` | Panel şifresi, en az 8 karakter                                                         |
+| `GITHUB_TOKEN`   | Yalnızca bu depo için, "Contents: Read and write" yetkili fine-grained erişim anahtarı |
+
+Yerelde denemek için `.env.local` dosyasına `ADMIN_PASSWORD=...` ve `CONTENT_STORE=file` yazın; içerik `.data/` klasöründe tutulur.
 
 ## Franchise formu
 

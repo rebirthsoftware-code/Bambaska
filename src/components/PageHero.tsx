@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Pic as Image } from "@/components/Pic";
 
 type Props = {
   title: React.ReactNode;

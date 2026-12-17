@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Pic as Image } from "@/components/Pic";
 import { useCallback, useEffect, useState } from "react";
 import { ArrowIcon, CloseIcon } from "./icons";
 import { Reveal } from "./Reveal";

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-
-const base = "https://xn--bambakawaffle-mtc.com.tr";
+import { SITE_URL } from "@/lib/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -11,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/franchise",
     "/iletisim",
   ].map((p) => ({
-    url: `${base}${p}`,
+    url: `${SITE_URL}${p}`,
     changeFrequency: p === "/menu" ? "weekly" : "monthly",
     priority: p === "" ? 1 : 0.8,
   }));

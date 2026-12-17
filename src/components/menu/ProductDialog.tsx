@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Pic as Image } from "@/components/Pic";
 import type { RefObject } from "react";
 import { formatPrice, type Product } from "@/data/menu";
 import { CloseIcon } from "../icons";

@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { submitFranchise, type FranchiseState } from "@/app/franchise/actions";
+import {
+  submitFranchise,
+  type FranchiseState,
+} from "@/app/(site)/franchise/actions";
 import { cities } from "@/data/cities";
 import { CheckIcon } from "./icons";
 

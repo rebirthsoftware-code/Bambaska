@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Category, Product } from "@/data/menu";
-import { site } from "@/data/site";
 import { CloseIcon, MapPinIcon, PhoneIcon, SearchIcon } from "./icons";
 import { LeadItem, MenuItem } from "./menu/MenuItem";
 import { PriceList } from "./menu/PriceList";
@@ -120,7 +119,13 @@ function FoodSection({
   );
 }
 
-export function MenuBrowser({ categories }: { categories: Category[] }) {
+type Props = {
+  categories: Category[];
+  site: { phone: string; phoneHref: string; mapsLink: string };
+  note: { title: string; text: string };
+};
+
+export function MenuBrowser({ categories, site, note }: Props) {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [active, setActive] = useState(categories[0]?.id ?? "");
@@ -397,11 +402,10 @@ export function MenuBrowser({ categories }: { categories: Category[] }) {
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl text-forest-800 sm:text-3xl">
-              Alerjiniz mi var?
+              {note.title}
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-ink-500">
-              İçerik ve alerjen bilgisi için siparişten önce ekibimize danışın.
-              Fiyatlar güncel menümüzü yansıtır ve değişiklik gösterebilir.
+              {note.text}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

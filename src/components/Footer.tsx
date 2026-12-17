@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { nav, site } from "@/data/site";
+import type { ResolvedSite } from "@/lib/content";
 import { Logo } from "./Logo";
 import { InstagramIcon, MailIcon, MapPinIcon, PhoneIcon } from "./icons";
 
-export function Footer() {
+export function Footer({ site }: { site: ResolvedSite }) {
   return (
     <footer className="relative overflow-hidden bg-forest-900 text-cream-100">
       <div className="waffle-grid absolute inset-0 opacity-30" aria-hidden />
@@ -24,7 +24,7 @@ export function Footer() {
               Keşfet
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
-              {nav.map((item) => (
+              {site.nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

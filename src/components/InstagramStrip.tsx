@@ -1,18 +1,17 @@
-import Image from "next/image";
-import { site } from "@/data/site";
+import { Pic } from "./Pic";
+import type { Photo } from "@/content/schema";
+import type { ResolvedSite } from "@/lib/content";
 import { InstagramIcon } from "./icons";
 import { Reveal } from "./Reveal";
 
-const shots = [
-  { src: "/images/menu/bambaska-croissant.webp", alt: "Bambaşka Croissant" },
-  { src: "/images/hero/magnolia.webp", alt: "Magnolia" },
-  { src: "/images/menu/citir-profiterol.webp", alt: "Çıtır Profiterol" },
-  { src: "/images/mekan/mekan-3.webp", alt: "Mekândan bir köşe" },
-  { src: "/images/menu/basque-cheesecake.webp", alt: "Basque Cheesecake" },
-  { src: "/images/hero/bowl-hands.webp", alt: "Waffle Bowl" },
-];
-
-export function InstagramStrip() {
+export function InstagramStrip({
+  photos,
+  site,
+}: {
+  photos: Photo[];
+  site: ResolvedSite;
+}) {
+  if (photos.length === 0) return null;
   return (
     <section className="py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -33,8 +32,8 @@ export function InstagramStrip() {
           </a>
         </Reveal>
         <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-6">
-          {shots.map((s, i) => (
-            <Reveal key={s.src} delay={i * 60}>
+          {photos.map((s, i) => (
+            <Reveal key={`${s.src}-${i}`} delay={i * 60}>
               <a
                 href={site.instagram}
                 target="_blank"
@@ -42,7 +41,7 @@ export function InstagramStrip() {
                 className="group relative block aspect-square overflow-hidden rounded-2xl bg-cream-200"
                 aria-label={`${s.alt} — Instagram'da gör`}
               >
-                <Image
+                <Pic
                   src={s.src}
                   alt={s.alt}
                   fill

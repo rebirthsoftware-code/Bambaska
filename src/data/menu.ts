@@ -12,6 +12,8 @@ export type Product = {
   bestseller?: boolean;
   /** Short label such as "Paylaşmalık". */
   tag?: string;
+  /** Kept in the panel but not shown on the site. */
+  hidden?: boolean;
 };
 
 export type Category = {
@@ -20,6 +22,8 @@ export type Category = {
   subtitle: string;
   /** Drinks render as a typographic price list instead of photo cards. */
   kind?: "food" | "drinks";
+  /** Photo for the category tile on the home page. */
+  image?: string;
   items: Product[];
 };
 
@@ -28,6 +32,7 @@ const img = (name: string) => `/images/menu/${name}.webp`;
 export const categories: Category[] = [
   {
     id: "special",
+    image: img("bambaska-croissant"),
     title: "Bambaşka Special",
     subtitle: "Yalnızca burada bulacağınız imza tatlar.",
     items: [
@@ -68,6 +73,7 @@ export const categories: Category[] = [
   },
   {
     id: "klasik",
+    image: img("brownie"),
     title: "Bambaşka Klasik",
     subtitle: "Vazgeçilmez tatlılar, Bambaşka dokunuşuyla.",
     items: [
@@ -94,6 +100,7 @@ export const categories: Category[] = [
   },
   {
     id: "waffle",
+    image: img("bambaska-waffle"),
     title: "Waffle",
     subtitle: "Taptaze pişen hamur, bol meyve ve gerçek çikolata.",
     items: [
@@ -165,6 +172,7 @@ export const categories: Category[] = [
   },
   {
     id: "cheesecake",
+    image: img("orman-meyveli-cheesecake"),
     title: "Cheesecake",
     subtitle: "Kremamsı, hafif ve her dilimi özenle.",
     items: [
@@ -224,6 +232,7 @@ export const categories: Category[] = [
   },
   {
     id: "sicak-icecekler",
+    image: img("cay"),
     kind: "drinks",
     title: "Sıcak İçecekler",
     subtitle: "Tatlının yanına sıcacık bir mola.",

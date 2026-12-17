@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Pic as Image } from "@/components/Pic";
 import { formatPrice, type Product } from "@/data/menu";
 
 export function ProductTags({

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Accent } from "@/components/Accent";
-import Image from "next/image";
 import { Button } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
 import { Logo } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
+import { Pic as Image } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
+import { RichTitle } from "@/components/RichTitle";
 import { SectionHeading } from "@/components/SectionHeading";
+import { pairs } from "@/content/text";
+import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Konseptimiz",
@@ -14,47 +16,17 @@ export const metadata: Metadata = {
     "Bambaşka Waffle'ın sıcak, modern ve samimi mekân konsepti ve mekân görselleri.",
 };
 
-const gallery = [
-  {
-    src: "/images/mekan/mekan-1.webp",
-    alt: "Kemerli nişler ve mermer masalar",
-  },
-  {
-    src: "/images/mekan/mekan-2.webp",
-    alt: "Pembe duvarlar ve altın detaylar",
-  },
-  { src: "/images/mekan/mekan-3.webp", alt: "BW logolu oturma alanı" },
-  { src: "/images/mekan/mekan-4.webp", alt: "Tatlı vitrini ve servis bankosu" },
-];
-
-/** What a visitor can see in the room; no claims beyond the photographs. */
-const details = [
-  {
-    term: "Işık",
-    text: "Sıcak tonlu aydınlatma ve içten ışıklı kemerli nişler.",
-  },
-  {
-    term: "Malzeme",
-    text: "Mermer masa yüzeyleri, altın metal detaylar, ahşap sandalyeler.",
-  },
-  {
-    term: "Renk",
-    text: "Orman yeşili ve altın; krem ve pudra pembesiyle dengeli.",
-  },
-  { term: "Vitrin", text: "Girişte tatlı vitrini ve açık servis bankosu." },
-];
-
-export default function ConceptPage() {
+export default async function ConceptPage() {
+  const content = await getContent();
+  const t = content.texts;
+  const m = content.media;
+  const details = pairs(t["concept.details"]);
   return (
     <>
       <PageHero
-        title={
-          <>
-            Sıcak, modern, <Accent>samimi</Accent>.
-          </>
-        }
-        description="Bambaşka Waffle'ın rahat ve sıcak atmosferinde hem çalışabilir hem de taze waffle'larımızı deneyimleyebilirsiniz."
-        image="/images/mekan/mekan-2.webp"
+        title={<RichTitle text={t["concept.hero.title"]} />}
+        description={t["concept.hero.desc"]}
+        image={m["concept.hero.image"]}
         imageAlt="Bambaşka Waffle mekân içi"
       />
 
@@ -66,7 +38,7 @@ export default function ConceptPage() {
               className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft"
             >
               <Image
-                src="/images/hero/concept.webp"
+                src={m["concept.intro.image"]}
                 alt="Camdaki altın BW logosunun ardından mekân"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
@@ -80,8 +52,8 @@ export default function ConceptPage() {
           </div>
           <div>
             <SectionHeading
-              title="Bir waffle dükkânından fazlası."
-              description="Konseptimiz, tabaktaki lezzet kadar mekânın hissini de önemser."
+              title={t["concept.intro.title"]}
+              description={t["concept.intro.desc"]}
             />
             <dl className="mt-10 divide-y divide-forest-800/15 border-y border-forest-800/15">
               {details.map((d) => (
@@ -105,11 +77,11 @@ export default function ConceptPage() {
       <section className="bg-cream-200 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
-            title="Mekân görselleri."
-            description="Büyütmek için bir fotoğrafa dokunun."
+            title={t["concept.gallery.title"]}
+            description={t["concept.gallery.desc"]}
           />
           <div className="mt-12 lg:mt-14">
-            <Gallery images={gallery} />
+            <Gallery images={content.gallery} />
           </div>
         </div>
       </section>
@@ -126,9 +98,10 @@ export default function ConceptPage() {
                 loop
                 playsInline
                 preload="metadata"
-                poster="/images/mekan/mekan-3.webp"
+                poster={m["concept.video.poster"]}
+                key={m["concept.video"]}
               >
-                <source src="/video/mekan.mp4" type="video/mp4" />
+                <source src={m["concept.video"]} />
                 Tarayıcınız bu videoyu desteklemiyor.
               </video>
             </div>
@@ -136,12 +109,8 @@ export default function ConceptPage() {
           <div>
             <SectionHeading
               tone="dark"
-              title={
-                <>
-                  Bu heyecana <Accent tone="dark">sen de</Accent> ortak ol.
-                </>
-              }
-              description="Kendi şehrinizde bir Bambaşka Waffle açmak isterseniz başvurunuzu bırakın, sizinle iletişime geçelim."
+              title={<RichTitle text={t["concept.cta.title"]} tone="dark" />}
+              description={t["concept.cta.desc"]}
             />
             <div className="mt-8 flex flex-wrap gap-4">
               <Button href="/franchise">Franchise Başvurusu</Button>

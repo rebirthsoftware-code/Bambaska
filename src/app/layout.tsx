@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Birthstone, Manrope, Playfair_Display } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
 import { site } from "@/data/site";
+import { SITE_URL } from "@/lib/config";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -26,7 +25,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://xn--bambakawaffle-mtc.com.tr"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Bambaşka Waffle | Sen Başkasın",
     template: "%s | Bambaşka Waffle",
@@ -56,7 +55,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
@@ -83,19 +81,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col">
-        <a
-          href="#icerik"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-gold-400 focus:px-4 focus:py-2 focus:text-forest-900"
-        >
-          İçeriğe geç
-        </a>
-        <Header />
-        <main id="icerik" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-      </body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }

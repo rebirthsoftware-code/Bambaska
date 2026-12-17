@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { nav, site } from "@/data/site";
+import type { ResolvedSite } from "@/lib/content";
 import { LogoLink } from "./Logo";
 
-export function Header() {
+export function Header({ site }: { site: ResolvedSite }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -49,7 +49,7 @@ export function Header() {
             aria-label="Ana menü"
             className="hidden items-center gap-1 lg:flex"
           >
-            {nav.map((item) => {
+            {site.nav.map((item) => {
               const active =
                 item.href === "/"
                   ? pathname === "/"
@@ -144,7 +144,7 @@ export function Header() {
           className="relative mt-24 flex flex-1 flex-col gap-1 px-8"
           aria-label="Mobil menü"
         >
-          {nav.map((item, i) => (
+          {site.nav.map((item, i) => (
             <Link
               key={item.href}
               href={item.href}

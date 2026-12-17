@@ -70,7 +70,7 @@ export async function submitFranchise(
   const payload = {
     ...data,
     submittedAt: new Date().toISOString(),
-    source: "bambaskawaffle.com.tr",
+    source: "bambaskawaffle.com",
   };
 
   const webhook = process.env.FRANCHISE_WEBHOOK_URL;

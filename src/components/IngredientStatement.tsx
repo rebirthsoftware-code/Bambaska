@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { Accent } from "./Accent";
 import { Button } from "./Button";
 import { Logo } from "./Logo";
+import { Pic } from "./Pic";
 
 function Chip({
   src,
@@ -13,8 +13,8 @@ function Chip({
   zoom?: number;
 }) {
   return (
-    <span className="relative mx-[0.12em] inline-block h-[0.78em] w-[1.7em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline ring-2 ring-cream-50 shadow-card">
-      <Image
+    <span className="relative mx-[0.12em] inline-block h-[0.78em] w-[1.7em] translate-y-[0.06em] overflow-hidden rounded-full align-baseline shadow-card ring-2 ring-cream-50">
+      <Pic
         src={src}
         alt=""
         fill
@@ -30,11 +30,10 @@ function Chip({
   );
 }
 
-/**
- * One large sentence naming what goes on the plate, with photo chips set into
- * the line. Every ingredient named here appears in the menu descriptions.
- */
-export function IngredientStatement() {
+type Props = { texts: Record<string, string>; media: Record<string, string> };
+
+/** One large sentence naming what goes on the plate, with photo chips set into the line. */
+export function IngredientStatement({ texts: t, media: m }: Props) {
   return (
     <section className="relative overflow-hidden bg-honey-200 py-24 text-forest-800 lg:py-36">
       <div className="waffle-pockets absolute inset-0" aria-hidden />
@@ -44,30 +43,17 @@ export function IngredientStatement() {
       />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <p className="max-w-6xl text-balance font-display text-[clamp(2.1rem,5.4vw,4.75rem)] leading-[1.14] tracking-tight">
-          Üstünde ne mi var?{" "}
-          <Chip
-            src="/images/menu/belgian-waffle.webp"
-            focus="40% 62%"
-            zoom={3}
-          />{" "}
-          <Accent>Belçika çikolatası,</Accent>{" "}
-          <Chip
-            src="/images/menu/fistik-ruyasi-waffle.webp"
-            focus="55% 52%"
-            zoom={3}
-          />{" "}
-          file Antep fıstığı ve{" "}
-          <Chip
-            src="/images/menu/bambaska-waffle.webp"
-            focus="50% 40%"
-            zoom={2.2}
-          />{" "}
-          mevsim meyveleri.
+          {t["home.ing.lead"]}{" "}
+          <Chip src={m["home.ing.a"]} focus="40% 62%" zoom={3} />{" "}
+          <Accent>{t["home.ing.a"]}</Accent>{" "}
+          <Chip src={m["home.ing.b"]} focus="55% 52%" zoom={3} />{" "}
+          {t["home.ing.b"]}{" "}
+          <Chip src={m["home.ing.c"]} focus="50% 40%" zoom={2.2} />{" "}
+          {t["home.ing.c"]}
         </p>
         <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-pretty text-base leading-relaxed text-ink-700 sm:text-lg">
-            Sütlü ve fildişi çikolata, bitter sos, muz, kivi, çilek ve file
-            fındık. Hangisini seveceğinize siz karar verin.
+            {t["home.ing.sub"]}
           </p>
           <Button href="/menu#waffle" variant="forest">
             Waffle&rsquo;lara bak

@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Accent } from "@/components/Accent";
 import { BoxFeature } from "@/components/BoxFeature";
 import { Button } from "@/components/Button";
 import { CategoryBento } from "@/components/CategoryBento";
@@ -9,7 +7,9 @@ import { IngredientStatement } from "@/components/IngredientStatement";
 import { InstagramStrip } from "@/components/InstagramStrip";
 import { Marquee } from "@/components/Marquee";
 import { Parallax } from "@/components/Parallax";
+import { Pic } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
+import { RichTitle } from "@/components/RichTitle";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SignatureShowcase } from "@/components/SignatureShowcase";
 import { Sticker } from "@/components/Sticker";
@@ -19,10 +19,20 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { featuredProducts } from "@/data/menu";
-import { site } from "@/data/site";
+import { lines } from "@/content/text";
+import { getContent, resolveSite, visibleMenu } from "@/lib/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getContent();
+  const t = content.texts;
+  const m = content.media;
+  const site = resolveSite(content.site);
+  const menu = visibleMenu(content.menu);
+  const products = menu.flatMap((c) => c.items);
+  const featured = products.filter((p) => p.featured);
+  const box = products.find((p) => p.slug === "bambaska-box");
+  const venue = content.gallery.slice(0, 4);
+
   return (
     <>
       {/* ───────────── Hero: words and a story-format video, on honey ───────────── */}
@@ -37,33 +47,26 @@ export default function HomePage() {
         />
 
         <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-6 px-5 pb-10 pt-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-14 lg:pt-28">
-          {/* The story video */}
           <div className="relative order-2 mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none">
             <div className="relative lg:ml-auto lg:mr-[8%] lg:w-[min(46svh,400px)]">
               <HeroVideo
-                src={site.heroVideo.src}
-                poster={site.heroVideo.poster}
-                label={site.heroVideo.label}
+                src={m["hero.video"]}
+                poster={m["hero.poster"]}
+                label="Bambaşka Waffle’dan kısa bir video"
                 className="rise rotate-2 [--d:240ms]"
               />
               <Sticker className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]" />
             </div>
           </div>
 
-          {/* The words */}
           <div className="order-1">
-            <h1 className="max-w-xl font-display text-[clamp(2.9rem,8vw,5.6rem)] leading-[1] tracking-tight">
-              <span className="rise block [--d:80ms]">Her lokmada</span>
-              <span className="rise block [--d:200ms]">
-                <Accent>bambaşka</Accent> bir
-              </span>
-              <span className="rise block [--d:320ms]">mutluluk.</span>
+            <h1 className="rise max-w-xl text-balance font-display text-[clamp(2.9rem,8vw,5.6rem)] leading-[1] tracking-tight [--d:80ms]">
+              <RichTitle text={t["home.hero.title"]} />
             </h1>
-            <p className="rise mt-6 max-w-md text-pretty text-base leading-relaxed text-ink-700 sm:text-lg [--d:460ms]">
-              Taptaze pişen waffle, Belçika çikolatası ve sıcacık bir atmosfer.{" "}
-              {site.foundedYear}&rsquo;dan beri Karabük&rsquo;te.
+            <p className="rise mt-6 max-w-md text-pretty text-base leading-relaxed text-ink-700 sm:text-lg [--d:300ms]">
+              {t["home.hero.lede"]}
             </p>
-            <div className="rise mt-8 flex flex-wrap items-center gap-3 [--d:580ms]">
+            <div className="rise mt-8 flex flex-wrap items-center gap-3 [--d:440ms]">
               <Button href="/menu" variant="forest">
                 Menüyü Keşfet
               </Button>
@@ -72,7 +75,7 @@ export default function HomePage() {
               </Button>
             </div>
 
-            <div className="rise mt-10 flex flex-col gap-3 border-t border-forest-800/15 pt-6 text-sm text-ink-700 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 [--d:720ms]">
+            <div className="rise mt-10 flex flex-col gap-3 border-t border-forest-800/15 pt-6 text-sm text-ink-700 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 [--d:600ms]">
               <a
                 href={site.mapsLink}
                 target="_blank"
@@ -103,28 +106,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Marquee dark />
+      <Marquee dark words={lines(t["home.marquee"])} />
 
       {/* ───────────── Signature showcase ───────────── */}
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHeading
-            title="Menümüzün yıldızları."
-            description="Üzerine gelin, yakından bakın. Her biri kendi reçetemizle hazırlanır."
-          />
-          <div className="mt-12 lg:mt-14">
-            <SignatureShowcase products={featuredProducts} />
+      {featured.some((p) => p.image) && (
+        <section className="py-24 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading
+              title={t["home.showcase.title"]}
+              description={t["home.showcase.desc"]}
+            />
+            <div className="mt-12 lg:mt-14">
+              <SignatureShowcase products={featured} />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ───────────── Menu by category ───────────── */}
       <section className="bg-cream-200 py-24 lg:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              title="Menüde ne var?"
-              description="Bir kategori seçin, doğrudan o bölüme gidin."
+              title={t["home.bento.title"]}
+              description={t["home.bento.desc"]}
             />
             <Button
               href="/menu"
@@ -135,12 +140,12 @@ export default function HomePage() {
             </Button>
           </div>
           <div className="mt-12 lg:mt-14">
-            <CategoryBento />
+            <CategoryBento menu={menu} />
           </div>
         </div>
       </section>
 
-      <IngredientStatement />
+      <IngredientStatement texts={t} media={m} />
 
       {/* ───────────── About ───────────── */}
       <section className="py-24 lg:py-32">
@@ -148,9 +153,9 @@ export default function HomePage() {
           <div className="relative">
             <Reveal variant="unveil">
               <Parallax className="relative aspect-[4/5] rounded-[2rem] shadow-soft">
-                <Image
-                  src="/images/hero/bowl-hands.webp"
-                  alt="Bambaşka Waffle çalışanı, çikolatalı waffle bowl sunarken"
+                <Pic
+                  src={m["home.about.image"]}
+                  alt="Bambaşka Waffle’dan bir kare"
                   fill
                   sizes="(min-width: 1024px) 45vw, 100vw"
                   className="object-cover"
@@ -168,18 +173,10 @@ export default function HomePage() {
           </div>
 
           <div>
-            <SectionHeading title="Yalnızca waffle değil, mutluluk da üretiyoruz." />
+            <SectionHeading title={t["home.about.title"]} />
             <div className="mt-6 max-w-xl space-y-5 text-pretty text-base leading-relaxed text-ink-700 sm:text-lg">
-              <p>
-                Bambaşka Waffle, kaliteyi lezzetle buluşturduğu yola{" "}
-                {site.foundedYear} yılında Karabük&rsquo;te çıktı. Sektördeki
-                açığı fark edip kendi özgün reçeteleriyle tasarladığı menüsüyle,
-                şehrin ilk geniş ürün yelpazesine sahip waffle markası oldu.
-              </p>
-              <p>
-                Modern ve samimi atmosferiyle misafirlerine yalnızca eşsiz
-                tatlar sunmakla kalmıyor, keyifli bir deneyim de yaşatıyor.
-              </p>
+              <p>{t["home.about.p1"]}</p>
+              <p>{t["home.about.p2"]}</p>
             </div>
             <div className="mt-9">
               <Button href="/hakkimizda" variant="forest">
@@ -190,51 +187,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      <BoxFeature />
+      <BoxFeature texts={t} image={m["home.box.image"]} price={box?.price} />
 
       {/* ───────────── Venue ───────────── */}
-      <section className="py-24 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              title="Sıcak, modern ve samimi bir mekân."
-              description="Mermer masalar, altın detaylar ve yumuşak ışık. İster bir fincan kahveyle çalışın, ister arkadaşlarınızla tatlı bir mola verin."
-            />
-            <Button
-              href="/konseptimiz"
-              variant="outline"
-              className="self-start sm:self-auto"
-            >
-              Mekânı Keşfet
-            </Button>
-          </div>
-        </div>
-        <div className="mx-auto mt-12 flex max-w-7xl gap-4 overflow-x-auto px-5 pb-4 no-scrollbar sm:px-8 lg:mt-14 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-10">
-          {[1, 2, 3, 4].map((n, i) => (
-            <Reveal
-              key={n}
-              variant="unveil"
-              delay={i * 80}
-              className={`relative aspect-[3/4] w-[72vw] shrink-0 overflow-hidden rounded-3xl shadow-card sm:w-[44vw] lg:w-auto ${
-                i % 2 === 1 ? "lg:translate-y-10" : ""
-              }`}
-            >
-              <Image
-                src={`/images/mekan/mekan-${n}.webp`}
-                alt={`Bambaşka Waffle mekânı ${n}`}
-                fill
-                sizes="(min-width: 1024px) 24vw, 72vw"
-                className="object-cover"
+      {venue.length > 0 && (
+        <section className="py-24 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeading
+                title={t["home.venue.title"]}
+                description={t["home.venue.desc"]}
               />
-            </Reveal>
-          ))}
-        </div>
-      </section>
+              <Button
+                href="/konseptimiz"
+                variant="outline"
+                className="self-start sm:self-auto"
+              >
+                Mekânı Keşfet
+              </Button>
+            </div>
+          </div>
+          <div className="mx-auto mt-12 flex max-w-7xl gap-4 overflow-x-auto px-5 pb-4 no-scrollbar sm:px-8 lg:mt-14 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pb-10">
+            {venue.map((photo, i) => (
+              <Reveal
+                key={`${photo.src}-${i}`}
+                variant="unveil"
+                delay={i * 80}
+                className={`relative aspect-[3/4] w-[72vw] shrink-0 overflow-hidden rounded-3xl shadow-card sm:w-[44vw] lg:w-auto ${
+                  i % 2 === 1 ? "lg:translate-y-10" : ""
+                }`}
+              >
+                <Pic
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 24vw, 72vw"
+                  className="object-cover"
+                />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ───────────── Franchise ───────────── */}
       <section className="relative isolate overflow-hidden">
-        <Image
-          src="/images/hero/box.webp"
+        <Pic
+          src={m["home.franchise.image"]}
           alt=""
           fill
           sizes="100vw"
@@ -244,11 +243,10 @@ export default function HomePage() {
         <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-10 px-5 py-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:py-32">
           <div className="max-w-2xl">
             <h2 className="text-balance font-display text-4xl leading-[1.05] text-cream-100 sm:text-5xl lg:text-6xl">
-              Bu heyecana <Accent tone="dark">sen de</Accent> ortak ol.
+              <RichTitle text={t["home.franchise.title"]} tone="dark" />
             </h2>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-cream-100/80 sm:text-lg">
-              Kendi şehrinde bir Bambaşka Waffle açmak ister misin? Başvurunu
-              bırak, seninle iletişime geçelim.
+              {t["home.franchise.desc"]}
             </p>
           </div>
           <div className="flex flex-col gap-4 sm:flex-row">
@@ -260,7 +258,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <InstagramStrip />
+      <InstagramStrip photos={content.instagram} site={site} />
 
       {/* ───────────── Visit ───────────── */}
       <section className="pb-24 lg:pb-32">
@@ -268,11 +266,10 @@ export default function HomePage() {
           <div className="grid overflow-hidden rounded-[2rem] bg-forest-800 text-cream-100 lg:grid-cols-[1.1fr_1fr]">
             <div className="p-8 sm:p-12 lg:p-16">
               <h2 className="text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
-                Karabük&rsquo;te, 100.&nbsp;Yıl&rsquo;da sizi bekliyoruz.
+                {t["home.visit.title"]}
               </h2>
               <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-cream-100/75 sm:text-lg">
-                Tatlı bir mola, bir fincan Türk kahvesi ya da arkadaşlarınızla
-                paylaşacağınız bir Bambaşka Box için uğrayın.
+                {t["home.visit.desc"]}
               </p>
               <dl className="mt-10 divide-y divide-cream-100/15 border-y border-cream-100/15">
                 <div className="flex items-baseline justify-between gap-6 py-4">
@@ -315,9 +312,9 @@ export default function HomePage() {
               </div>
             </div>
             <div className="relative min-h-[320px] lg:min-h-0">
-              <Image
-                src="/images/mekan/mekan-3.webp"
-                alt="Bambaşka Waffle oturma alanı ve BW tabelası"
+              <Pic
+                src={m["home.visit.image"]}
+                alt="Bambaşka Waffle mekânı"
                 fill
                 sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
