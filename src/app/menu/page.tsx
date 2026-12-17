@@ -20,14 +20,12 @@ export default function MenuPage() {
             Tatlı bir <em className="italic text-gold-300">seçim</em> yapın.
           </>
         }
-        description="Her ürün kendi mutfağımızda, kendi reçetemizle, günlük taze hazırlanır. Fiyatlar güncel menümüzü yansıtır ve değişiklik gösterebilir."
+        description="Her ürün kendi mutfağımızda, kendi reçetemizle, günlük taze hazırlanır."
         image="/images/hero/box.webp"
         imageAlt="Bambaşka Box: waffle, brownie, profiterol ve meyveler"
         compact
       />
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <MenuBrowser categories={withItems} />
-      </div>
+      <MenuBrowser categories={withItems} />
     </>
   );
 }

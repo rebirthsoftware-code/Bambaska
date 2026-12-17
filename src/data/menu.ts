@@ -6,12 +6,20 @@ export type Product = {
   allergens?: string[];
   image?: string;
   featured?: boolean;
+  /** Shown large at the top of its category on the menu page. */
+  lead?: boolean;
+  /** Listed under "En Çok Satanlar" on the venue's own menu. */
+  bestseller?: boolean;
+  /** Short label such as "Paylaşmalık". */
+  tag?: string;
 };
 
 export type Category = {
   id: string;
   title: string;
   subtitle: string;
+  /** Drinks render as a typographic price list instead of photo cards. */
+  kind?: "food" | "drinks";
   items: Product[];
 };
 
@@ -25,6 +33,8 @@ export const categories: Category[] = [
     items: [
       {
         slug: "citir-profiterol",
+        lead: true,
+        bestseller: true,
         name: "Çıtır Profiterol",
         price: 280,
         description:
@@ -71,6 +81,7 @@ export const categories: Category[] = [
       },
       {
         slug: "brownie",
+        lead: true,
         name: "Brownie",
         price: 260,
         description:
@@ -88,6 +99,7 @@ export const categories: Category[] = [
     items: [
       {
         slug: "bambaska-waffle",
+        lead: true,
         name: "Bambaşka Waffle",
         price: 310,
         description:
@@ -105,6 +117,7 @@ export const categories: Category[] = [
       },
       {
         slug: "kendin-yarat-waffle",
+        bestseller: true,
         name: "Kendin Yarat Waffle",
         price: 325,
         description:
@@ -114,6 +127,7 @@ export const categories: Category[] = [
       },
       {
         slug: "waffle-bowl",
+        bestseller: true,
         name: "Waffle Bowl",
         price: 315,
         description:
@@ -122,6 +136,7 @@ export const categories: Category[] = [
       },
       {
         slug: "bambaska-box",
+        tag: "Paylaşmalık",
         name: "Bambaşka Box",
         price: 1350,
         description:
@@ -161,6 +176,8 @@ export const categories: Category[] = [
       },
       {
         slug: "basque-cheesecake",
+        lead: true,
+        bestseller: true,
         name: "Basque Cheesecake",
         price: 310,
         description: "Belçika çikolatası ile servis edilir.",
@@ -172,6 +189,7 @@ export const categories: Category[] = [
   },
   {
     id: "soguk-icecekler",
+    kind: "drinks",
     title: "Soğuk İçecekler",
     subtitle: "Serinletici eşlikçiler.",
     items: [
@@ -206,6 +224,7 @@ export const categories: Category[] = [
   },
   {
     id: "sicak-icecekler",
+    kind: "drinks",
     title: "Sıcak İçecekler",
     subtitle: "Tatlının yanına sıcacık bir mola.",
     items: [
