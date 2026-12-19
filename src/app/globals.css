@@ -354,6 +354,55 @@ body {
   --color-caramel-500: #f3cc6b;
   --color-caramel-600: #e9b23d;
 }
+/* Snow resting on a card's top edge. The picture tiles sideways and its ends
+   thin out, so it follows any card width; the card's edge is 34px down in it. */
+[data-theme="yilbasi"] .snow-cap::before,
+[data-theme="yilbasi"] .snow-cap-card::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -34px;
+  right: 8px;
+  left: 8px;
+  height: 96px;
+  background: url("/images/yilbasi/snowcap.webp") var(--snow-x, 0) 0 / 1200px
+    96px repeat-x;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 26px,
+    black calc(100% - 26px),
+    transparent
+  );
+  pointer-events: none;
+}
+/* Room for the snow between a category's rule and its first card. */
+[data-theme="yilbasi"] .snow-cap {
+  margin-top: 2.75rem;
+}
+/* Menu cards are plain rows on phones; the snow comes with the card shape. */
+@media (max-width: 639px) {
+  [data-theme="yilbasi"] .snow-cap-card::before {
+    content: none;
+  }
+}
+/* A different stretch of snow on each card. */
+[data-theme="yilbasi"] .snow-cap-card:nth-child(3n + 2) {
+  --snow-x: -410px;
+}
+[data-theme="yilbasi"] .snow-cap-card:nth-child(3n) {
+  --snow-x: -815px;
+}
+[data-theme="yilbasi"] .snow-cap-card:nth-child(4n + 1) {
+  --snow-x: -230px;
+}
+[data-theme="yilbasi"] .menu-price {
+  color: var(--color-berry-600);
+}
+[data-theme="yilbasi"] .menu-tag {
+  background-color: var(--color-berry-600);
+  color: var(--color-cream-50);
+}
 [data-theme="yilbasi"] .waffle-pockets {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='7' y='7' width='34' height='34' rx='8' fill='%23b3263f' fill-opacity='0.045'/%3E%3C/svg%3E");
 }

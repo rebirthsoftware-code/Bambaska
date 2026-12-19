@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Category, Product } from "@/data/menu";
+import { Garland } from "./festive/Garland";
+import { Snow } from "./festive/Snow";
 import { CloseIcon, MapPinIcon, PhoneIcon, SearchIcon } from "./icons";
 import { LeadItem, MenuItem } from "./menu/MenuItem";
 import { PriceList } from "./menu/PriceList";
@@ -36,13 +38,29 @@ const LG_SPAN: Record<number, string> = {
 function SectionHeader({
   category,
   titleId,
+  festive,
 }: {
   category: Category;
   titleId?: string;
+  festive: boolean;
 }) {
   return (
     <header className="flex items-end justify-between gap-6 border-b border-forest-800/15 pb-5">
       <div>
+        {festive && (
+          // A fir sprig with two baubles, tied on above every category.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src="/images/yilbasi/sprig.webp"
+            alt=""
+            width={404}
+            height={253}
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none -ml-3 mb-1 h-[72px] w-auto -scale-x-100 select-none sm:h-[92px]"
+            aria-hidden
+          />
+        )}
         <h2
           id={titleId}
           className="text-balance font-display text-4xl leading-[1.05] text-forest-800 sm:text-5xl"
@@ -62,11 +80,13 @@ function FoodSection({
   category,
   searching,
   first,
+  festive,
   onOpen,
 }: {
   category: Category;
   searching: boolean;
   first: boolean;
+  festive: boolean;
   onOpen: (p: Product) => void;
 }) {
   const withPhoto = category.items.filter((p) => p.image);
@@ -86,7 +106,11 @@ function FoodSection({
       aria-labelledby={`${category.id}-title`}
       className="scroll-mt-40"
     >
-      <SectionHeader category={category} titleId={`${category.id}-title`} />
+      <SectionHeader
+        category={category}
+        titleId={`${category.id}-title`}
+        festive={festive}
+      />
       {lead && <LeadItem product={lead} onOpen={onOpen} priority={first} />}
       {rest.length > 0 && (
         <ul className="mt-2 sm:mt-8 sm:grid sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -123,9 +147,16 @@ type Props = {
   categories: Category[];
   site: { phone: string; phoneHref: string; mapsLink: string };
   note: { title: string; text: string };
+  /** The New Year look: sprigs on the categories, snow on the cards, a lit drinks block. */
+  festive?: boolean;
 };
 
-export function MenuBrowser({ categories, site, note }: Props) {
+export function MenuBrowser({
+  categories,
+  site,
+  note,
+  festive = false,
+}: Props) {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [active, setActive] = useState(categories[0]?.id ?? "");
@@ -234,7 +265,9 @@ export function MenuBrowser({ categories, site, note }: Props) {
                       tabIndex={hidden ? -1 : undefined}
                       className={`inline-flex min-h-10 items-center rounded-full px-4 text-[12px] font-bold uppercase tracking-[0.14em] transition-colors duration-150 ${
                         isActive
-                          ? "bg-forest-800 text-gold-300"
+                          ? festive
+                            ? "bg-berry-600 text-cream-50"
+                            : "bg-forest-800 text-gold-300"
                           : hidden
                             ? "pointer-events-none text-ink-500/40"
                             : "text-ink-500 hover:bg-cream-200 hover:text-forest-800"
@@ -355,6 +388,7 @@ export function MenuBrowser({ categories, site, note }: Props) {
               category={c}
               searching={searching}
               first={i === 0}
+              festive={festive}
               onOpen={open}
             />
           ))}
@@ -363,15 +397,35 @@ export function MenuBrowser({ categories, site, note }: Props) {
 
       {/* ───────────── Drinks: a typographic price list ───────────── */}
       {drinks.length > 0 && (
-        <div className="relative overflow-hidden bg-forest-800 text-cream-100">
+        <div
+          className={`relative isolate overflow-hidden text-cream-100 ${
+            festive ? "on-night bg-forest-900" : "bg-forest-800"
+          }`}
+        >
+          {festive ? (
+            <>
+              {/* The same warm, out-of-focus lights as the heroes. */}
+              <div
+                className="absolute inset-0 bg-[url(/images/yilbasi/bokeh.webp)] bg-cover bg-[position:20%_0%] opacity-70"
+                aria-hidden
+              />
+              <div
+                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(1_29_5/0.45),rgb(1_29_5/0.86)_55%,rgb(1_29_5/0.94))]"
+                aria-hidden
+              />
+              <Snow density={0.6} />
+              <Garland className="!top-[-14px] lg:!top-[-22px]" />
+            </>
+          ) : (
+            <div
+              className="waffle-grid absolute inset-0 opacity-25"
+              aria-hidden
+            />
+          )}
           <div
-            className="waffle-grid absolute inset-0 opacity-25"
-            aria-hidden
-          />
-          <div
-            className={`relative mx-auto grid max-w-7xl gap-16 px-5 py-20 sm:px-8 lg:py-28 ${
-              drinks.length > 1 ? "md:grid-cols-2 md:gap-20" : ""
-            }`}
+            className={`relative mx-auto grid max-w-7xl gap-16 px-5 sm:px-8 ${
+              festive ? "pb-20 pt-32 lg:pb-28 lg:pt-44" : "py-20 lg:py-28"
+            } ${drinks.length > 1 ? "md:grid-cols-2 md:gap-20" : ""}`}
           >
             {drinks.map((c) => (
               <section key={c.id} id={c.id} className="scroll-mt-40">

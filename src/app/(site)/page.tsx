@@ -4,7 +4,7 @@ import { Button } from "@/components/Button";
 import { CategoryBento } from "@/components/CategoryBento";
 import { FestiveBand } from "@/components/festive/FestiveBand";
 import { FestiveSky } from "@/components/festive/FestiveSky";
-import { SantaHat } from "@/components/festive/SantaHat";
+import { CornerHat } from "@/components/festive/SantaHat";
 import { HeroVideo } from "@/components/HeroVideo";
 import { IngredientStatement } from "@/components/IngredientStatement";
 import { InstagramStrip } from "@/components/InstagramStrip";
@@ -79,16 +79,14 @@ export default async function HomePage() {
                 festive ? "z-20" : ""
               }`}
             >
-              {/* Before the video in the markup, so the frame's corner covers the hat's lower edge. */}
-              {festive && (
-                <SantaHat className="rise -left-[25px] -top-[64px] w-[124px] -rotate-[26deg] drop-shadow-[0_6px_8px_rgb(0_0_0/0.4)] lg:-left-[30px] lg:-top-[78px] lg:w-[150px] [--d:620ms]" />
-              )}
-              <HeroVideo
-                src={m["hero.video"]}
-                poster={m["hero.poster"]}
-                label="Bambaşka Waffle’dan kısa bir video"
-                className="rise rotate-2 [--d:240ms]"
-              />
+              <div className="rise relative rotate-2 [--d:240ms]">
+                <HeroVideo
+                  src={m["hero.video"]}
+                  poster={m["hero.poster"]}
+                  label="Bambaşka Waffle’dan kısa bir video"
+                />
+                {festive && <CornerHat />}
+              </div>
               <Sticker
                 festiveYear={festive ? year : undefined}
                 className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]"

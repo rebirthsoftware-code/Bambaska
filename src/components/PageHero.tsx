@@ -1,4 +1,5 @@
 import { FestiveSky } from "@/components/festive/FestiveSky";
+import { CornerHat } from "@/components/festive/SantaHat";
 import { Pic as Image } from "@/components/Pic";
 import { getContent } from "@/lib/content";
 
@@ -59,17 +60,22 @@ export async function PageHero({
         </div>
         {image && (
           <div
-            className={`rise [--d:260ms] ${compact ? "hidden lg:block" : ""}`}
+            className={`rise [--d:260ms] ${compact ? "hidden lg:block" : ""} ${
+              festive ? "relative z-20" : ""
+            }`}
           >
-            <div className="relative aspect-[16/10] rotate-1 overflow-hidden rounded-[2rem] shadow-soft ring-4 ring-cream-50">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 42vw, 100vw"
-                className="object-cover"
-              />
+            <div className="relative rotate-1">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-soft ring-4 ring-cream-50">
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              {festive && <CornerHat />}
             </div>
           </div>
         )}
