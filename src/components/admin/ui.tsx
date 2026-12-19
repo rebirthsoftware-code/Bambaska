@@ -209,7 +209,7 @@ export function SaveBar({
   const visible = dirty || pending || status.kind !== "idle";
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-30 px-3 transition-[opacity,transform] duration-200 ease-out sm:bottom-6 ${
+      className={`pointer-events-none fixed inset-x-0 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 px-3 transition-[opacity,transform] duration-200 ease-out ${
         visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       }`}
       aria-hidden={!visible}
@@ -244,7 +244,7 @@ export function SaveBar({
               type="button"
               onClick={onReset}
               disabled={pending || !visible}
-              className="min-h-11 rounded-xl px-3 text-sm font-semibold text-cream-100/80 hover:text-white disabled:opacity-50"
+              className="min-h-11 shrink-0 rounded-xl px-3 text-sm font-semibold text-cream-100/80 hover:text-white disabled:opacity-50"
             >
               Vazgeç
             </button>
@@ -252,7 +252,7 @@ export function SaveBar({
               type="button"
               onClick={onSave}
               disabled={pending || !visible}
-              className="min-h-11 rounded-xl bg-gold-400 px-5 text-sm font-bold text-forest-900 transition-colors hover:bg-gold-300 disabled:opacity-60"
+              className="min-h-11 shrink-0 rounded-xl bg-gold-400 px-5 text-sm font-bold text-forest-900 transition-colors hover:bg-gold-300 disabled:opacity-60"
             >
               Kaydet
             </button>
