@@ -1,0 +1,434 @@
+{
+  "site": {
+    "description": "Karabük'ün ilk geniş menülü waffle markası. 2019'dan beri özgün reçeteler, Belçika çikolatası ve sıcak bir atmosferle tatlı bir deneyim.",
+    "phone": "+90 542 261 92 10",
+    "email": "bambaska@bambaşkawaffle.com.tr",
+    "address": "100. Yıl Mah. 1002. Cd. No:38/40A, 78100 Merkez / Karabük",
+    "addressShort": "100. Yıl, 1002. Cd. No:38/40A, Karabük",
+    "instagram": "https://www.instagram.com/bambaska.waffle/",
+    "instagramHandle": "@bambaska.waffle",
+    "mapsLink": "https://www.google.com/maps/search/?api=1&query=Bamba%C5%9Fka+Waffle+Karab%C3%BCk",
+    "mapsEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2970.052784299994!2d32.6605713!3d41.2199422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x408354ac28fa38cd%3A0x3c342e070fb5c686!2sBamba%C5%9Fka+Waffle!5e0!3m2!1str!2str!4v1702316164437!5m2!1str!2str",
+    "foundedYear": 2019
+  },
+  "menu": [
+    {
+      "id": "special",
+      "title": "Bambaşka Special",
+      "subtitle": "Yalnızca burada bulacağınız imza tatlar.",
+      "kind": "food",
+      "items": [
+        {
+          "slug": "citir-profiterol",
+          "name": "Çıtır Profiterol",
+          "price": 285,
+          "description": "Belçika çikolatası, file Antep fıstığı ve file fındık ile porsiyon şeklinde servis edilir.",
+          "allergens": [
+            "Fıstık",
+            "Gluten"
+          ],
+          "image": "/images/menu/citir-profiterol.webp",
+          "featured": true,
+          "lead": true,
+          "bestseller": true
+        },
+        {
+          "slug": "bambaska-croissant",
+          "name": "Bambaşka Croissant",
+          "price": 390,
+          "description": "Kruvasan hamuru, BW krema, Belçika çikolatası, çilek ve file Antep fıstığı ile servis edilir.",
+          "allergens": [
+            "Fıstık",
+            "Gluten"
+          ],
+          "image": "/images/menu/bambaska-croissant.webp",
+          "featured": true
+        },
+        {
+          "slug": "feuilletine-bowl",
+          "name": "Feuilletine Bowl",
+          "price": 320,
+          "description": "Çilek, muz, Belçika çikolatası ve krep kırığı ile servis edilir.",
+          "allergens": [
+            "Fıstık",
+            "Gluten"
+          ],
+          "image": "/images/menu/feuilletine-bowl.webp"
+        },
+        {
+          "slug": "krep-sarma",
+          "name": "Krep Sarma",
+          "price": 370
+        },
+        {
+          "slug": "bueno",
+          "name": "Bueno",
+          "price": 270
+        }
+      ],
+      "image": "/images/menu/bambaska-croissant.webp"
+    },
+    {
+      "id": "klasik",
+      "title": "Bambaşka Klasik",
+      "subtitle": "Vazgeçilmez tatlılar, Bambaşka dokunuşuyla.",
+      "kind": "food",
+      "items": [
+        {
+          "slug": "suffle",
+          "name": "Sufle",
+          "price": 250,
+          "description": "Sıcak, akışkan çikolata kalbiyle.",
+          "allergens": [
+            "Gluten"
+          ],
+          "image": "/images/menu/suffle.webp"
+        },
+        {
+          "slug": "brownie",
+          "name": "Brownie",
+          "price": 260,
+          "description": "Brownie cake, kırık fıstık, bitter sos ve dondurma ile servis edilir.",
+          "image": "/images/menu/brownie.webp",
+          "lead": true
+        },
+        {
+          "slug": "ibiza",
+          "name": "İbiza",
+          "price": 260,
+          "image": "/images/menu/ibiza.webp"
+        },
+        {
+          "slug": "red-velvet",
+          "name": "Red Velvet",
+          "price": 250
+        }
+      ],
+      "image": "/images/menu/brownie.webp"
+    },
+    {
+      "id": "waffle",
+      "title": "Waffle",
+      "subtitle": "Taptaze pişen hamur, bol meyve ve gerçek çikolata.",
+      "kind": "food",
+      "items": [
+        {
+          "slug": "bambaska-waffle",
+          "name": "Bambaşka Waffle",
+          "price": 310,
+          "description": "Kakaolu waffle hamuru, sütlü çikolata, fildişi çikolata, muz, kivi, çilek, file Antep fıstığı, beyaz ve bitter sos ile servis edilir.",
+          "image": "/images/menu/bambaska-waffle.webp",
+          "featured": true,
+          "lead": true
+        },
+        {
+          "slug": "klasik-waffle",
+          "name": "Klasik Waffle",
+          "price": 300,
+          "description": "Waffle hamuru, sütlü çikolata, muz, kivi, çilek, file fındık ve bitter sos ile servis edilir.",
+          "image": "/images/menu/klasik-waffle.webp"
+        },
+        {
+          "slug": "kendin-yarat-waffle",
+          "name": "Kendin Yarat Waffle",
+          "price": 325,
+          "description": "Kendi seçeceğiniz malzemelerle hazırlanan, size özel waffle.",
+          "image": "/images/menu/kendin-yarat-waffle.webp",
+          "featured": true,
+          "bestseller": true
+        },
+        {
+          "slug": "waffle-bowl",
+          "name": "Waffle Bowl",
+          "price": 315,
+          "description": "Dilimlenmiş waffle hamuru, sütlü çikolata, fildişi çikolata, muz, kivi, çilek, file fındık ve bitter sos ile servis edilir.",
+          "image": "/images/menu/waffle-bowl.webp",
+          "bestseller": true
+        },
+        {
+          "slug": "bambaska-box",
+          "name": "Bambaşka Box",
+          "price": 1350,
+          "description": "Waffle hamuru, brownie cake, çıtır profiterol, mevsim meyveleri, file fındık, file Antep fıstığı ve 2 porsiyon çikolata ile servis edilir. Paylaşmak için ideal.",
+          "image": "/images/menu/bambaska-box.webp",
+          "tag": "Paylaşmalık",
+          "featured": true
+        },
+        {
+          "slug": "belgian-waffle",
+          "name": "Belgian Waffle",
+          "price": 375,
+          "description": "Belçika çikolatası, file fındık, file Antep fıstığı, çilek ve pudra şekeri ile servis edilir.",
+          "image": "/images/menu/belgian-waffle.webp"
+        },
+        {
+          "slug": "fistik-ruyasi-waffle",
+          "name": "Fıstık Rüyası Waffle",
+          "price": 320,
+          "description": "Waffle hamuru, Antep fıstıklı çikolata, muz, kivi, çilek, file Antep fıstığı ve bitter sos ile servis edilir.",
+          "image": "/images/menu/fistik-ruyasi-waffle.webp"
+        },
+        {
+          "slug": "belgian-bowl",
+          "name": "Belgian Bowl",
+          "price": 390
+        }
+      ],
+      "image": "/images/menu/bambaska-waffle.webp"
+    },
+    {
+      "id": "cheesecake",
+      "title": "Cheesecake",
+      "subtitle": "Kremamsı, hafif ve her dilimi özenle.",
+      "kind": "food",
+      "items": [
+        {
+          "slug": "orman-meyveli-cheesecake",
+          "name": "Orman Meyveli Cheesecake",
+          "price": 260,
+          "image": "/images/menu/orman-meyveli-cheesecake.webp"
+        },
+        {
+          "slug": "basque-cheesecake",
+          "name": "Basque Cheesecake",
+          "price": 310,
+          "description": "Belçika çikolatası ile servis edilir.",
+          "image": "/images/menu/basque-cheesecake.webp",
+          "featured": true,
+          "lead": true,
+          "bestseller": true
+        },
+        {
+          "slug": "brownie-cheesecake",
+          "name": "Brownie Cheesecake",
+          "price": 260
+        }
+      ],
+      "image": "/images/menu/orman-meyveli-cheesecake.webp"
+    },
+    {
+      "id": "soguk-icecekler",
+      "title": "Soğuk İçecekler",
+      "subtitle": "Serinletici eşlikçiler.",
+      "kind": "drinks",
+      "items": [
+        {
+          "slug": "su",
+          "name": "Su",
+          "price": 20,
+          "image": "/images/menu/su.webp"
+        },
+        {
+          "slug": "sade-soda",
+          "name": "Sade Soda",
+          "price": 45,
+          "image": "/images/menu/sade-soda.webp"
+        },
+        {
+          "slug": "meyveli-soda",
+          "name": "Meyveli Soda",
+          "price": 55,
+          "image": "/images/menu/meyveli-soda.webp"
+        },
+        {
+          "slug": "coca-cola",
+          "name": "Coca-Cola",
+          "price": 80,
+          "image": "/images/menu/coca-cola.webp"
+        },
+        {
+          "slug": "sprite",
+          "name": "Sprite",
+          "price": 80,
+          "image": "/images/menu/sprite.webp"
+        },
+        {
+          "slug": "fuse-tea",
+          "name": "Fuse Tea",
+          "price": 80,
+          "image": "/images/menu/fuse-tea.webp"
+        },
+        {
+          "slug": "churchill",
+          "name": "Churchill",
+          "price": 110,
+          "image": "/images/menu/churchill.webp"
+        }
+      ]
+    },
+    {
+      "id": "sicak-icecekler",
+      "title": "Sıcak İçecekler",
+      "subtitle": "Tatlının yanına sıcacık bir mola.",
+      "kind": "drinks",
+      "items": [
+        {
+          "slug": "cay",
+          "name": "Çay",
+          "price": 30,
+          "image": "/images/menu/cay.webp"
+        },
+        {
+          "slug": "fincan-cay",
+          "name": "Fincan Çay",
+          "price": 60,
+          "image": "/images/menu/fincan-cay.webp"
+        },
+        {
+          "slug": "turk-kahvesi",
+          "name": "Türk Kahvesi",
+          "price": 100,
+          "image": "/images/menu/turk-kahvesi.webp"
+        },
+        {
+          "slug": "nescafe-gold",
+          "name": "Nescafe Gold",
+          "price": 110,
+          "image": "/images/menu/nescafe-gold.webp"
+        },
+        {
+          "slug": "sutlu-nescafe",
+          "name": "Sütlü Nescafe",
+          "price": 120,
+          "image": "/images/menu/sutlu-nescafe.webp"
+        },
+        {
+          "slug": "sicak-cikolata",
+          "name": "Sıcak Çikolata",
+          "price": 95,
+          "image": "/images/menu/sicak-cikolata.webp"
+        },
+        {
+          "slug": "sut",
+          "name": "Süt",
+          "price": 80
+        }
+      ],
+      "image": "/images/menu/cay.webp"
+    }
+  ],
+  "texts": {
+    "home.hero.title": "Her lokmada *bambaşka* bir mutluluk.",
+    "home.hero.lede": "Taptaze pişen waffle, Belçika çikolatası ve sıcacık bir atmosfer. 2019’dan beri Karabük’te.",
+    "home.marquee": "Taze Waffle\nBelçika Çikolatası\nCheesecake\nÇıtır Profiterol\nTürk Kahvesi\nSen Başkasın\nKarabük · 2019",
+    "home.showcase.title": "Menümüzün yıldızları.",
+    "home.showcase.desc": "Üzerine gelin, yakından bakın. Her biri kendi reçetemizle hazırlanır.",
+    "home.bento.title": "Menüde ne var?",
+    "home.bento.desc": "Bir kategori seçin, doğrudan o bölüme gidin.",
+    "home.ing.lead": "Üstünde ne mi var?",
+    "home.ing.a": "Belçika çikolatası,",
+    "home.ing.b": "file Antep fıstığı ve",
+    "home.ing.c": "mevsim meyveleri.",
+    "home.ing.sub": "Sütlü ve fildişi çikolata, bitter sos, muz, kivi, çilek ve file fındık. Hangisini seveceğinize siz karar verin.",
+    "home.about.title": "Yalnızca waffle değil, mutluluk da üretiyoruz.",
+    "home.about.p1": "Bambaşka Waffle, kaliteyi lezzetle buluşturduğu yola 2019 yılında Karabük’te çıktı. Sektördeki açığı fark edip kendi özgün reçeteleriyle tasarladığı menüsüyle, şehrin ilk geniş ürün yelpazesine sahip waffle markası oldu.",
+    "home.about.p2": "Modern ve samimi atmosferiyle misafirlerine yalnızca eşsiz tatlar sunmakla kalmıyor, keyifli bir deneyim de yaşatıyor.",
+    "home.box.title": "Bambaşka Box: masaya gelen *en keyifli* kutu.",
+    "home.box.desc": "Dokuz bölme, tek kutu. Waffle, brownie ve çıtır profiterolün yanında taze meyveler ve daldırmak için iki porsiyon çikolata. Arkadaşlarınızla paylaşmak için tasarlandı.",
+    "home.box.items": "Waffle çubukları\nBrownie cake\nÇıtır profiterol\nMevsim meyveleri\nFile fındık\nFile Antep fıstığı\n2 porsiyon çikolata",
+    "home.venue.title": "Sıcak, modern ve samimi bir mekân.",
+    "home.venue.desc": "Mermer masalar, altın detaylar ve yumuşak ışık. İster bir fincan kahveyle çalışın, ister arkadaşlarınızla tatlı bir mola verin.",
+    "home.franchise.title": "Bu heyecana *sen de* ortak ol.",
+    "home.franchise.desc": "Kendi şehrinde bir Bambaşka Waffle açmak ister misin? Başvurunu bırak, seninle iletişime geçelim.",
+    "home.visit.title": "Karabük’te, 100. Yıl’da sizi bekliyoruz.",
+    "home.visit.desc": "Tatlı bir mola, bir fincan Türk kahvesi ya da arkadaşlarınızla paylaşacağınız bir Bambaşka Box için uğrayın.",
+    "menu.hero.title": "Tatlı bir *seçim* yapın.",
+    "menu.hero.desc": "Her ürün kendi mutfağımızda, kendi reçetemizle, günlük taze hazırlanır.",
+    "menu.note.title": "Alerjiniz mi var?",
+    "menu.note.desc": "İçerik ve alerjen bilgisi için siparişten önce ekibimize danışın. Fiyatlar güncel menümüzü yansıtır ve değişiklik gösterebilir.",
+    "about.hero.title": "Waffle dünyasında *yeni* bir deneyim.",
+    "about.story.title": "Kaliteyi lezzetle buluşturan bir yolculuk.",
+    "about.story.caption": "Karabük’te yola çıktığımız yıl",
+    "about.p1": "Bambaşka Waffle, kaliteyi lezzetle buluşturduğu yola 2019 yılında çıktı ve o günden bugüne müşteri memnuniyeti ve yenilikçilik anlayışıyla tatlı bir yolculuğa imza attı. Karabük’te sektördeki açığı fark ederek, kendi özgün reçeteleriyle tasarladığı menüsüyle lezzet dünyasında fark yaratıyor.",
+    "about.p2": "Bambaşka Waffle yalnızca waffle değil, mutluluk da üretiyor. Modern ve samimi atmosferiyle misafirlerine eşsiz tatlar sunmakla kalmıyor, aynı zamanda keyifli bir deneyim yaşatıyor.",
+    "about.p3": "Karabük’ün ilk geniş ürün yelpazesiyle öne çıkan waffle markası olarak, yenilikçi tatlar ve kaliteli hizmet anlayışımızla fark yaratmaya devam ediyoruz. Bizimle bu lezzetli yolculuğa katılın ve her lokmada mutluluğu keşfedin.",
+    "about.quote": "Modern ve samimi ortamlarımızda, sadece waffle değil, *mutluluk da* üretiyoruz. Sizi lezzetli bir deneyime davet ediyoruz.",
+    "about.quote.by": "Bambaşka Waffle, Karabük",
+    "about.venue.title": "Gelin, bir fincan kahve eşliğinde tanışalım.",
+    "about.venue.desc": "Mermer masalar, sıcak ışık ve altın detaylar. Mekânımızı yakından görün ya da hemen menüye göz atın.",
+    "concept.hero.title": "Sıcak, modern, *samimi*.",
+    "concept.hero.desc": "Bambaşka Waffle’ın rahat ve sıcak atmosferinde hem çalışabilir hem de taze waffle’larımızı deneyimleyebilirsiniz.",
+    "concept.intro.title": "Bir waffle dükkânından fazlası.",
+    "concept.intro.desc": "Konseptimiz, tabaktaki lezzet kadar mekânın hissini de önemser.",
+    "concept.details": "Işık: Sıcak tonlu aydınlatma ve içten ışıklı kemerli nişler.\nMalzeme: Mermer masa yüzeyleri, altın metal detaylar, ahşap sandalyeler.\nRenk: Orman yeşili ve altın; krem ve pudra pembesiyle dengeli.\nVitrin: Girişte tatlı vitrini ve açık servis bankosu.",
+    "concept.gallery.title": "Mekân görselleri.",
+    "concept.gallery.desc": "Büyütmek için bir fotoğrafa dokunun.",
+    "concept.cta.title": "Bu heyecana *sen de* ortak ol.",
+    "concept.cta.desc": "Kendi şehrinizde bir Bambaşka Waffle açmak isterseniz başvurunuzu bırakın, sizinle iletişime geçelim.",
+    "franchise.hero.title": "Bu heyecana *sen de* ortak ol.",
+    "franchise.hero.desc": "Formu doldur, ekibimiz seninle iletişime geçsin.",
+    "franchise.why.title": "Neden Bambaşka Waffle?",
+    "franchise.why.items": "2019’dan beri Karabük’te: Kaliteyi lezzetle buluşturma yolculuğu 2019’da başladı.\nÖzgün bir menü: Kendi reçeteleriyle tasarlanmış, Karabük’ün ilk geniş ürün yelpazeli waffle menüsü.\nTanınan bir mekân dili: Orman yeşili, altın detaylar, mermer masalar ve sıcak ışık.",
+    "contact.hero.title": "Bizimle *iletişime* geçin.",
+    "contact.hero.desc": "Sorularınız, önerileriniz ya da sadece merhaba demek için. Karabük 100. Yıl’da kapımız açık.",
+    "contact.list.title": "Bize ulaşın.",
+    "contact.cta.title": "Franchise hakkında mı konuşmak istiyorsunuz?",
+    "contact.cta.desc": "Başvuru formunu doldurun, ekibimiz sizinle iletişime geçsin."
+  },
+  "media": {
+    "hero.video": "/video/hero.mp4",
+    "hero.poster": "/video/hero-poster.webp",
+    "home.ing.a": "/images/menu/belgian-waffle.webp",
+    "home.ing.b": "/images/menu/fistik-ruyasi-waffle.webp",
+    "home.ing.c": "/images/menu/bambaska-waffle.webp",
+    "home.about.image": "/images/hero/bowl-hands.webp",
+    "home.box.image": "/images/menu/bambaska-box.webp",
+    "home.franchise.image": "/images/hero/box.webp",
+    "home.visit.image": "/images/mekan/mekan-3.webp",
+    "menu.hero.image": "/images/hero/box.webp",
+    "about.hero.image": "/images/hero/about.webp",
+    "about.quote.image": "/images/hero/bowl-hands.webp",
+    "about.venue.image": "/images/mekan/mekan-1.webp",
+    "concept.hero.image": "/images/mekan/mekan-2.webp",
+    "concept.intro.image": "/images/hero/concept.webp",
+    "concept.video": "/video/mekan.mp4",
+    "concept.video.poster": "/images/mekan/mekan-3.webp",
+    "franchise.hero.image": "/images/mekan/mekan-1.webp",
+    "franchise.side.image": "/images/hero/concept.webp"
+  },
+  "gallery": [
+    {
+      "src": "/images/mekan/mekan-1.webp",
+      "alt": "Kemerli nişler ve mermer masalar"
+    },
+    {
+      "src": "/images/mekan/mekan-2.webp",
+      "alt": "Pembe duvarlar ve altın detaylar"
+    },
+    {
+      "src": "/images/mekan/mekan-3.webp",
+      "alt": "BW logolu oturma alanı"
+    },
+    {
+      "src": "/images/mekan/mekan-4.webp",
+      "alt": "Tatlı vitrini ve servis bankosu"
+    }
+  ],
+  "instagram": [
+    {
+      "src": "/images/menu/bambaska-croissant.webp",
+      "alt": "Bambaşka Croissant"
+    },
+    {
+      "src": "/images/hero/magnolia.webp",
+      "alt": "Magnolia"
+    },
+    {
+      "src": "/images/menu/citir-profiterol.webp",
+      "alt": "Çıtır Profiterol"
+    },
+    {
+      "src": "/images/mekan/mekan-3.webp",
+      "alt": "Mekândan bir köşe"
+    },
+    {
+      "src": "/images/menu/basque-cheesecake.webp",
+      "alt": "Basque Cheesecake"
+    },
+    {
+      "src": "/images/hero/bowl-hands.webp",
+      "alt": "Waffle Bowl"
+    }
+  ],
+  "updatedAt": "2026-12-19T12:13:03.681Z"
+}
