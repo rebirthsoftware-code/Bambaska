@@ -21,31 +21,33 @@ export function SignatureShowcase({ products }: Props) {
     <>
       {/* Desktop / tablet */}
       <div className="hidden gap-10 md:grid md:grid-cols-[1.1fr_1fr] lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-200 shadow-soft">
-          {items.map((p, i) => (
-            <Image
-              key={p.slug}
-              src={p.image!}
-              alt={p.name}
-              fill
-              sizes="(min-width: 1024px) 45vw, 50vw"
-              priority={i === 0}
-              className={`object-cover transition-all duration-700 ease-out ${
-                i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
-              }`}
-            />
-          ))}
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-900/80 to-transparent p-7 pt-24 text-cream-100">
-            <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-gold-400">
-              {String(active + 1).padStart(2, "0")} /{" "}
-              {String(items.length).padStart(2, "0")}
-            </p>
-            <p className="mt-2 font-display text-3xl">{current.name}</p>
-            {current.description && (
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-cream-100/80">
-                {current.description}
+        <div className="snow-cap">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream-200 shadow-soft">
+            {items.map((p, i) => (
+              <Image
+                key={p.slug}
+                src={p.image!}
+                alt={p.name}
+                fill
+                sizes="(min-width: 1024px) 45vw, 50vw"
+                priority={i === 0}
+                className={`object-cover transition-all duration-700 ease-out ${
+                  i === active ? "scale-100 opacity-100" : "scale-105 opacity-0"
+                }`}
+              />
+            ))}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-forest-900/80 to-transparent p-7 pt-24 text-cream-100">
+              <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-gold-400">
+                {String(active + 1).padStart(2, "0")} /{" "}
+                {String(items.length).padStart(2, "0")}
               </p>
-            )}
+              <p className="mt-2 font-display text-3xl">{current.name}</p>
+              {current.description && (
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-cream-100/80">
+                  {current.description}
+                </p>
+              )}
+            </div>
           </div>
         </div>
 

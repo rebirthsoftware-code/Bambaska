@@ -110,7 +110,7 @@ export function MenuItem({ product, onOpen, priority = false }: ItemProps) {
 /** The category's signature item: the same card vocabulary, laid out large. */
 export function LeadItem({ product, onOpen, priority = false }: ItemProps) {
   return (
-    <article className="snow-cap group relative mt-8 grid rounded-[2rem] bg-cream-50 shadow-card ring-1 ring-forest-800/5 transition-[transform,box-shadow] duration-200 ease-out active:scale-[0.995] hover:shadow-soft lg:grid-cols-[1.2fr_1fr]">
+    <article className="snow-cap snow-cap-room group relative mt-8 grid rounded-[2rem] bg-cream-50 shadow-card ring-1 ring-forest-800/5 transition-[transform,box-shadow] duration-200 ease-out active:scale-[0.995] hover:shadow-soft lg:grid-cols-[1.2fr_1fr]">
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-[2rem] bg-cream-200 lg:aspect-auto lg:min-h-[420px] lg:rounded-l-[2rem] lg:rounded-tr-none">
         <Image
           src={product.image!}

@@ -12,7 +12,7 @@ export function BoxFeature({ texts: t, image, price }: Props) {
     <section className="relative overflow-hidden bg-cream-200 py-24 lg:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         <div className="order-2 lg:order-1">
-          <h2 className="text-balance font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
+          <h2 className="sprig-top text-balance font-display text-4xl leading-[1.05] tracking-tight text-forest-800 sm:text-5xl lg:text-[3.4rem]">
             <RichTitle text={t["home.box.title"]} />
           </h2>
           <p className="mt-5 max-w-lg text-pretty text-base leading-relaxed text-ink-500 sm:text-lg">
@@ -39,7 +39,11 @@ export function BoxFeature({ texts: t, image, price }: Props) {
             )}
           </div>
         </div>
-        <Reveal variant="unveil" delay={80} className="order-1 lg:order-2">
+        <Reveal
+          variant="unveil"
+          delay={80}
+          className="snow-cap order-1 lg:order-2"
+        >
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft sm:aspect-square lg:aspect-[4/5]">
             <Pic
               src={image}

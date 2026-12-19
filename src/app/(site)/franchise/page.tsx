@@ -32,7 +32,7 @@ export default async function FranchisePage() {
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <Reveal>
-              <h2 className="font-display text-3xl text-forest-800 sm:text-4xl">
+              <h2 className="sprig-top font-display text-3xl text-forest-800 sm:text-4xl">
                 {t["franchise.why.title"]}
               </h2>
             </Reveal>
@@ -48,17 +48,16 @@ export default async function FranchisePage() {
                 </div>
               ))}
             </dl>
-            <Reveal
-              delay={300}
-              className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl shadow-card"
-            >
-              <Image
-                src={m["franchise.side.image"]}
-                alt="Bambaşka Waffle mekân konsepti"
-                fill
-                sizes="(min-width: 1024px) 35vw, 100vw"
-                className="object-cover"
-              />
+            <Reveal delay={300} className="snow-cap mt-14">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-card">
+                <Image
+                  src={m["franchise.side.image"]}
+                  alt="Bambaşka Waffle mekân konsepti"
+                  fill
+                  sizes="(min-width: 1024px) 35vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </Reveal>
             <Reveal
               delay={350}
@@ -71,7 +70,7 @@ export default async function FranchisePage() {
             </Reveal>
           </div>
 
-          <Reveal delay={120}>
+          <Reveal delay={120} className="snow-cap">
             <FranchiseForm />
           </Reveal>
         </div>

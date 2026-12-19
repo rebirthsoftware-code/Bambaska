@@ -6,7 +6,11 @@ type Props = {
   className?: string;
 };
 
-/** A section's heading and optional lede. No kicker: the heading names the section. */
+/**
+ * A section's heading and optional lede. No kicker: the heading names the
+ * section. In the New Year look a fir sprig is tied on above light headings
+ * (`sprig-top` only does something inside that theme).
+ */
 export function SectionHeading({
   title,
   description,
@@ -17,7 +21,9 @@ export function SectionHeading({
   const dark = tone === "dark";
   return (
     <div
-      className={`${align === "center" ? "mx-auto text-center" : ""} max-w-2xl ${className}`}
+      className={`${align === "center" ? "mx-auto text-center" : ""} ${
+        dark ? "" : "sprig-top"
+      } max-w-2xl ${className}`}
     >
       <h2
         className={`text-balance font-display text-4xl leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem] ${

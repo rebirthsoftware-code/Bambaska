@@ -356,6 +356,9 @@ body {
 }
 /* Snow resting on a card's top edge. The picture tiles sideways and its ends
    thin out, so it follows any card width; the card's edge is 34px down in it. */
+[data-theme="yilbasi"] .snow-cap {
+  position: relative;
+}
 [data-theme="yilbasi"] .snow-cap::before,
 [data-theme="yilbasi"] .snow-cap-card::before {
   content: "";
@@ -377,7 +380,7 @@ body {
   pointer-events: none;
 }
 /* Room for the snow between a category's rule and its first card. */
-[data-theme="yilbasi"] .snow-cap {
+[data-theme="yilbasi"] .snow-cap-room {
   margin-top: 2.75rem;
 }
 /* Menu cards are plain rows on phones; the snow comes with the card shape. */
@@ -395,6 +398,30 @@ body {
 }
 [data-theme="yilbasi"] .snow-cap-card:nth-child(4n + 1) {
   --snow-x: -230px;
+}
+/* A fir sprig with two baubles, tied on above a heading. */
+[data-theme="yilbasi"] .sprig-top::before {
+  content: "";
+  display: block;
+  width: 115px;
+  height: 72px;
+  margin: 0 0 0.25rem -0.75rem;
+  background: url("/images/yilbasi/sprig.webp") center / contain no-repeat;
+  transform: scaleX(-1);
+}
+[data-theme="yilbasi"] .sprig-top.text-center::before {
+  margin-inline: auto;
+}
+@media (min-width: 640px) {
+  [data-theme="yilbasi"] .sprig-top::before {
+    width: 147px;
+    height: 92px;
+  }
+}
+/* Small dark-green badges turn holly red. */
+[data-theme="yilbasi"] .festive-berry {
+  background-color: var(--color-berry-600);
+  color: var(--color-cream-50);
 }
 [data-theme="yilbasi"] .menu-price {
   color: var(--color-berry-600);

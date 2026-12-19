@@ -4,7 +4,9 @@ import { Button } from "@/components/Button";
 import { CategoryBento } from "@/components/CategoryBento";
 import { FestiveBand } from "@/components/festive/FestiveBand";
 import { FestiveSky } from "@/components/festive/FestiveSky";
+import { Garland } from "@/components/festive/Garland";
 import { CornerHat } from "@/components/festive/SantaHat";
+import { Snow } from "@/components/festive/Snow";
 import { HeroVideo } from "@/components/HeroVideo";
 import { IngredientStatement } from "@/components/IngredientStatement";
 import { InstagramStrip } from "@/components/InstagramStrip";
@@ -220,7 +222,7 @@ export default async function HomePage() {
       <section className="py-24 lg:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.05fr] lg:gap-24">
           <div className="relative">
-            <Reveal variant="unveil">
+            <Reveal variant="unveil" className="snow-cap">
               <Parallax className="relative aspect-[4/5] rounded-[2rem] shadow-soft">
                 <Pic
                   src={m["home.about.image"]}
@@ -309,7 +311,17 @@ export default async function HomePage() {
           className="object-cover"
         />
         <div className="absolute inset-0 bg-forest-900/88" aria-hidden />
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-10 px-5 py-24 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:py-32">
+        {festive && (
+          <>
+            <Snow density={0.6} />
+            <Garland className="!top-[-14px] lg:!top-[-22px]" />
+          </>
+        )}
+        <div
+          className={`relative mx-auto flex max-w-7xl flex-col items-start gap-10 px-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between ${
+            festive ? "pb-24 pt-36 lg:pb-32 lg:pt-48" : "py-24 lg:py-32"
+          }`}
+        >
           <div className="max-w-2xl">
             <h2 className="text-balance font-display text-4xl leading-[1.05] text-cream-100 sm:text-5xl lg:text-6xl">
               <RichTitle text={t["home.franchise.title"]} tone="dark" />
@@ -332,62 +344,64 @@ export default async function HomePage() {
       {/* ───────────── Visit ───────────── */}
       <section className="pb-24 lg:pb-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid overflow-hidden rounded-[2rem] bg-forest-800 text-cream-100 lg:grid-cols-[1.1fr_1fr]">
-            <div className="p-8 sm:p-12 lg:p-16">
-              <h2 className="text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
-                {t["home.visit.title"]}
-              </h2>
-              <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-cream-100/75 sm:text-lg">
-                {t["home.visit.desc"]}
-              </p>
-              <dl className="mt-10 divide-y divide-cream-100/15 border-y border-cream-100/15">
-                <div className="flex items-baseline justify-between gap-6 py-4">
-                  <dt className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
-                    Adres
-                  </dt>
-                  <dd className="text-right text-cream-100/90">
-                    <a
-                      href={site.mapsLink}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="hover:text-gold-300"
-                    >
-                      {site.address}
-                    </a>
-                  </dd>
+          <div className="snow-cap">
+            <div className="grid overflow-hidden rounded-[2rem] bg-forest-800 text-cream-100 lg:grid-cols-[1.1fr_1fr]">
+              <div className="p-8 sm:p-12 lg:p-16">
+                <h2 className="text-balance font-display text-4xl leading-[1.05] sm:text-5xl">
+                  {t["home.visit.title"]}
+                </h2>
+                <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-cream-100/75 sm:text-lg">
+                  {t["home.visit.desc"]}
+                </p>
+                <dl className="mt-10 divide-y divide-cream-100/15 border-y border-cream-100/15">
+                  <div className="flex items-baseline justify-between gap-6 py-4">
+                    <dt className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+                      Adres
+                    </dt>
+                    <dd className="text-right text-cream-100/90">
+                      <a
+                        href={site.mapsLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hover:text-gold-300"
+                      >
+                        {site.address}
+                      </a>
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-6 py-4">
+                    <dt className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
+                      Telefon
+                    </dt>
+                    <dd className="tabular-nums text-cream-100/90">
+                      <a href={site.phoneHref} className="hover:text-gold-300">
+                        {site.phone}
+                      </a>
+                    </dd>
+                  </div>
+                </dl>
+                <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <Button href={site.mapsLink} external>
+                    Yol Tarifi
+                  </Button>
+                  <Link
+                    href="/iletisim"
+                    className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-cream-100 hover:text-gold-300"
+                  >
+                    İletişim
+                    <ArrowIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                  </Link>
                 </div>
-                <div className="flex items-baseline justify-between gap-6 py-4">
-                  <dt className="shrink-0 text-xs font-bold uppercase tracking-[0.2em] text-gold-400">
-                    Telefon
-                  </dt>
-                  <dd className="tabular-nums text-cream-100/90">
-                    <a href={site.phoneHref} className="hover:text-gold-300">
-                      {site.phone}
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-              <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <Button href={site.mapsLink} external>
-                  Yol Tarifi
-                </Button>
-                <Link
-                  href="/iletisim"
-                  className="group inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.18em] text-cream-100 hover:text-gold-300"
-                >
-                  İletişim
-                  <ArrowIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
               </div>
-            </div>
-            <div className="relative min-h-[320px] lg:min-h-0">
-              <Pic
-                src={m["home.visit.image"]}
-                alt="Bambaşka Waffle mekânı"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
+              <div className="relative min-h-[320px] lg:min-h-0">
+                <Pic
+                  src={m["home.visit.image"]}
+                  alt="Bambaşka Waffle mekânı"
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import { Marquee } from "@/components/Marquee";
 import { MenuBrowser } from "@/components/MenuBrowser";
 import { PageHero } from "@/components/PageHero";
 import { RichTitle } from "@/components/RichTitle";
-import { lines, withYear } from "@/content/text";
 import { getContent, resolveSite, visibleMenu } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -16,7 +14,7 @@ export default async function MenuPage() {
   const content = await getContent();
   const t = content.texts;
   const site = resolveSite(content.site);
-  const { festive, year } = content.season;
+  const { festive } = content.season;
   return (
     <>
       <PageHero
@@ -26,9 +24,6 @@ export default async function MenuPage() {
         imageAlt="Bambaşka Waffle menüsünden"
         compact
       />
-      {festive && (
-        <Marquee festive words={lines(withYear(t["festive.marquee"], year))} />
-      )}
       <MenuBrowser
         festive={festive}
         categories={visibleMenu(content.menu)}

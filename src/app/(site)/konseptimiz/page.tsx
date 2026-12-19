@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { FestiveGlow } from "@/components/festive/FestiveGlow";
+import { CornerHat } from "@/components/festive/SantaHat";
 import { Gallery } from "@/components/Gallery";
 import { Logo } from "@/components/Logo";
 import { PageHero } from "@/components/PageHero";
@@ -21,6 +23,7 @@ export default async function ConceptPage() {
   const t = content.texts;
   const m = content.media;
   const details = pairs(t["concept.details"]);
+  const { festive } = content.season;
   return (
     <>
       <PageHero
@@ -33,21 +36,34 @@ export default async function ConceptPage() {
       <section className="py-24 lg:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-24">
           <div className="relative">
-            <Reveal
-              variant="unveil"
-              className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft"
-            >
-              <Image
-                src={m["concept.intro.image"]}
-                alt="Camdaki altın BW logosunun ardından mekân"
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
+            <Reveal variant="unveil" className="snow-cap">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft">
+                <Image
+                  src={m["concept.intro.image"]}
+                  alt="Camdaki altın BW logosunun ardından mekân"
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
             </Reveal>
-            <div className="absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl bg-forest-800 px-6 py-4 text-gold-300 shadow-soft">
-              <Logo variant="heart" className="h-10 w-12" />
-              <span className="font-display text-lg italic">Sen Başkasın</span>
+            <div
+              className={`absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl px-6 py-4 shadow-soft ${
+                festive
+                  ? "bg-berry-600 text-gold-300"
+                  : "bg-forest-800 text-gold-300"
+              }`}
+            >
+              <Logo variant="heart" className="h-10 w-12" hat={festive} />
+              {festive ? (
+                <span className="font-script text-3xl leading-none">
+                  Mutlu Yıllar
+                </span>
+              ) : (
+                <span className="font-display text-lg italic">
+                  Sen Başkasın
+                </span>
+              )}
             </div>
           </div>
           <div>
@@ -86,10 +102,23 @@ export default async function ConceptPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-forest-800 py-24 text-cream-100 lg:py-32">
-        <div className="waffle-grid absolute inset-0 opacity-25" aria-hidden />
+      <section
+        className={`relative isolate overflow-hidden text-cream-100 ${
+          festive
+            ? "on-night bg-forest-900 pb-24 pt-36 lg:pb-32 lg:pt-48"
+            : "bg-forest-800 py-24 lg:py-32"
+        }`}
+      >
+        {festive ? (
+          <FestiveGlow />
+        ) : (
+          <div
+            className="waffle-grid absolute inset-0 opacity-25"
+            aria-hidden
+          />
+        )}
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
-          <div className="mx-auto w-full max-w-xs">
+          <div className="relative mx-auto w-full max-w-xs">
             <div className="relative aspect-[9/16] overflow-hidden rounded-[2rem] shadow-soft ring-1 ring-gold-400/20">
               <video
                 className="h-full w-full object-cover"
@@ -105,6 +134,7 @@ export default async function ConceptPage() {
                 Tarayıcınız bu videoyu desteklemiyor.
               </video>
             </div>
+            {festive && <CornerHat />}
           </div>
           <div>
             <SectionHeading

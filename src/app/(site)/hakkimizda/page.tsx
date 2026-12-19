@@ -93,17 +93,16 @@ export default async function AboutPage() {
               {t["about.quote.by"]}
             </footer>
           </blockquote>
-          <Reveal
-            variant="unveil"
-            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft"
-          >
-            <Image
-              src={m["about.quote.image"]}
-              alt="Çikolatalı waffle bowl sunan Bambaşka Waffle çalışanı"
-              fill
-              sizes="(min-width: 1024px) 40vw, 100vw"
-              className="object-cover"
-            />
+          <Reveal variant="unveil" className="snow-cap">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft">
+              <Image
+                src={m["about.quote.image"]}
+                alt="Çikolatalı waffle bowl sunan Bambaşka Waffle çalışanı"
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -111,17 +110,16 @@ export default async function AboutPage() {
       {/* ───────────── Venue ───────────── */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
-          <Reveal
-            variant="unveil"
-            className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-soft"
-          >
-            <Image
-              src={m["about.venue.image"]}
-              alt="Kemerli nişler ve mermer masalarla Bambaşka Waffle"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="object-cover"
-            />
+          <Reveal variant="unveil" className="snow-cap">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-soft">
+              <Image
+                src={m["about.venue.image"]}
+                alt="Kemerli nişler ve mermer masalarla Bambaşka Waffle"
+                fill
+                sizes="(min-width: 1024px) 45vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </Reveal>
           <div>
             <SectionHeading

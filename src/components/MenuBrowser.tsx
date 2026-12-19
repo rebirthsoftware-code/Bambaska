@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Category, Product } from "@/data/menu";
-import { Garland } from "./festive/Garland";
-import { Snow } from "./festive/Snow";
+import { FestiveGlow } from "./festive/FestiveGlow";
 import { CloseIcon, MapPinIcon, PhoneIcon, SearchIcon } from "./icons";
 import { LeadItem, MenuItem } from "./menu/MenuItem";
 import { PriceList } from "./menu/PriceList";
@@ -46,21 +45,7 @@ function SectionHeader({
 }) {
   return (
     <header className="flex items-end justify-between gap-6 border-b border-forest-800/15 pb-5">
-      <div>
-        {festive && (
-          // A fir sprig with two baubles, tied on above every category.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src="/images/yilbasi/sprig.webp"
-            alt=""
-            width={404}
-            height={253}
-            loading="lazy"
-            decoding="async"
-            className="pointer-events-none -ml-3 mb-1 h-[72px] w-auto -scale-x-100 select-none sm:h-[92px]"
-            aria-hidden
-          />
-        )}
+      <div className={festive ? "sprig-top" : ""}>
         <h2
           id={titleId}
           className="text-balance font-display text-4xl leading-[1.05] text-forest-800 sm:text-5xl"
@@ -403,19 +388,7 @@ export function MenuBrowser({
           }`}
         >
           {festive ? (
-            <>
-              {/* The same warm, out-of-focus lights as the heroes. */}
-              <div
-                className="absolute inset-0 bg-[url(/images/yilbasi/bokeh.webp)] bg-cover bg-[position:20%_0%] opacity-70"
-                aria-hidden
-              />
-              <div
-                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(1_29_5/0.45),rgb(1_29_5/0.86)_55%,rgb(1_29_5/0.94))]"
-                aria-hidden
-              />
-              <Snow density={0.6} />
-              <Garland className="!top-[-14px] lg:!top-[-22px]" />
-            </>
+            <FestiveGlow />
           ) : (
             <div
               className="waffle-grid absolute inset-0 opacity-25"
