@@ -3,19 +3,29 @@ import type { ResolvedSite } from "@/lib/content";
 import { Logo } from "./Logo";
 import { InstagramIcon, MailIcon, MapPinIcon, PhoneIcon } from "./icons";
 
-export function Footer({ site }: { site: ResolvedSite }) {
+export function Footer({
+  site,
+  festive = false,
+}: {
+  site: ResolvedSite;
+  festive?: boolean;
+}) {
   return (
     <footer className="relative overflow-hidden bg-forest-900 text-cream-100">
       <div className="waffle-grid absolute inset-0 opacity-30" aria-hidden />
       <div className="relative mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 lg:pt-24">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo variant="full" className="h-20 w-40 text-gold-400" />
+            <Logo
+              variant="full"
+              className="h-20 w-40 text-gold-400"
+              hat={festive}
+            />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-cream-100/70">
               {site.description}
             </p>
             <p className="mt-6 font-script text-5xl leading-none text-honey-300">
-              Sen Başkasın
+              {festive ? "Mutlu Yıllar" : "Sen Başkasın"}
             </p>
           </div>
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { logout } from "@/app/admin/actions";
 import { InstallCard } from "@/components/admin/InstallCard";
 import { SiteEditor } from "@/components/admin/SiteEditor";
+import { ThemeCard } from "@/components/admin/ThemeCard";
 import { CONTENT_BRANCH, CONTENT_REPO } from "@/lib/config";
 import { storeKind } from "@/lib/content";
 import { loadForPanel } from "@/lib/panel";
@@ -28,6 +29,8 @@ export default async function SiteAdminPage() {
         </h1>
         <SiteEditor initial={state.content.site} />
       </section>
+
+      <ThemeCard initial={state.content.theme} season={state.content.season} />
 
       <InstallCard />
 

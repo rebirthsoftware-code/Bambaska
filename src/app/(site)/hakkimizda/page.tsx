@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/Button";
+import { Garland } from "@/components/festive/Garland";
+import { Snow } from "@/components/festive/Snow";
 import { Marquee } from "@/components/Marquee";
 import { Pic as Image } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
 import { RichTitle } from "@/components/RichTitle";
 import { SectionHeading } from "@/components/SectionHeading";
-import { lines } from "@/content/text";
+import { lines, withYear } from "@/content/text";
 import { getContent } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -19,6 +21,7 @@ export default async function AboutPage() {
   const t = content.texts;
   const m = content.media;
   const site = content.site;
+  const { festive, year } = content.season;
   return (
     <>
       <section className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-forest-900 text-cream-100">
@@ -40,6 +43,12 @@ export default async function AboutPage() {
           className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-forest-900/75 to-transparent"
           aria-hidden
         />
+        {festive && (
+          <>
+            <Snow />
+            <Garland />
+          </>
+        )}
         <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 lg:pb-24">
           <h1 className="rise max-w-3xl text-balance font-display text-5xl leading-[1] tracking-tight sm:text-6xl lg:text-7xl [--d:80ms]">
             <RichTitle text={t["about.hero.title"]} tone="dark" />
@@ -67,7 +76,11 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <Marquee dark words={lines(t["home.marquee"])} />
+      {festive ? (
+        <Marquee festive words={lines(withYear(t["festive.marquee"], year))} />
+      ) : (
+        <Marquee dark words={lines(t["home.marquee"])} />
+      )}
 
       {/* ───────────── In our own words ───────────── */}
       <section className="bg-cream-200 py-24 lg:py-36">

@@ -74,6 +74,8 @@ export type TextField = {
   list?: boolean;
   /** Supports *yıldız* around the word set in handwriting. */
   accent?: boolean;
+  /** Supports {yıl}, replaced with the year being welcomed. */
+  year?: boolean;
 };
 
 const y = staticSite.foundedYear;
@@ -451,6 +453,49 @@ export const textFields: TextField[] = [
       "2019’dan beri Karabük’te: Kaliteyi lezzetle buluşturma yolculuğu 2019’da başladı.\nÖzgün bir menü: Kendi reçeteleriyle tasarlanmış, Karabük’ün ilk geniş ürün yelpazeli waffle menüsü.\nTanınan bir mekân dili: Orman yeşili, altın detaylar, mermer masalar ve sıcak ışık.",
   },
 
+  // Yılbaşı teması (yalnızca tema açıkken görünür)
+  {
+    group: "Yılbaşı",
+    key: "festive.hero.title",
+    label: "Açılış başlığı",
+    accent: true,
+    value: "Yeni yıla *bambaşka* bir tatla girin.",
+  },
+  {
+    group: "Yılbaşı",
+    key: "festive.hero.lede",
+    label: "Açılış açıklaması",
+    multiline: true,
+    value:
+      "Taptaze waffle, Belçika çikolatası ve sıcacık bir atmosfer. Yılın en tatlı günlerinde Karabük’te sizi bekliyoruz.",
+  },
+  {
+    group: "Yılbaşı",
+    key: "festive.marquee",
+    label: "Kayan şerit",
+    list: true,
+    multiline: true,
+    year: true,
+    value:
+      "Mutlu Yıllar\nHoş Geldin {yıl}\nTaze Waffle\nBelçika Çikolatası\nSıcak Çikolata\nÇıtır Profiterol\nSen Başkasın",
+  },
+  {
+    group: "Yılbaşı",
+    key: "festive.band.title",
+    label: "Kutlama bandı başlığı",
+    accent: true,
+    value: "Yeni yılınız *bambaşka* olsun.",
+  },
+  {
+    group: "Yılbaşı",
+    key: "festive.band.desc",
+    label: "Kutlama bandı açıklaması",
+    multiline: true,
+    year: true,
+    value:
+      "Yılın son günlerinde sevdiklerinizle tatlı bir mola verin. {yıl} hepimize mutluluk getirsin.",
+  },
+
   // İletişim
   {
     group: "İletişim",
@@ -672,7 +717,20 @@ export const defaultInstagram: Photo[] = [
 
 /* ───────────── The whole document ───────────── */
 
+/** Which look the site wears. "auto" turns the New Year look on by itself in season. */
+export type ThemeSetting = "auto" | "normal" | "yilbasi";
+export const themeSettings: readonly ThemeSetting[] = [
+  "auto",
+  "normal",
+  "yilbasi",
+];
+
+/** Worked out from the setting and today's date; never stored. */
+export type Season = { festive: boolean; year: number };
+
 export type Content = {
+  theme: ThemeSetting;
+  season: Season;
   site: SiteInfo;
   menu: Category[];
   texts: Record<string, string>;
@@ -683,6 +741,8 @@ export type Content = {
 };
 
 export const defaultContent: Content = {
+  theme: "auto",
+  season: { festive: false, year: 0 },
   site: defaultSite,
   menu: defaultMenu,
   texts: defaultTexts,

@@ -2,6 +2,9 @@ import Link from "next/link";
 import { BoxFeature } from "@/components/BoxFeature";
 import { Button } from "@/components/Button";
 import { CategoryBento } from "@/components/CategoryBento";
+import { FestiveBand } from "@/components/festive/FestiveBand";
+import { FestiveSky } from "@/components/festive/FestiveSky";
+import { SantaHat } from "@/components/festive/SantaHat";
 import { HeroVideo } from "@/components/HeroVideo";
 import { IngredientStatement } from "@/components/IngredientStatement";
 import { InstagramStrip } from "@/components/InstagramStrip";
@@ -19,7 +22,7 @@ import {
   MapPinIcon,
   PhoneIcon,
 } from "@/components/icons";
-import { lines } from "@/content/text";
+import { lines, withYear } from "@/content/text";
 import { getContent, resolveSite, visibleMenu } from "@/lib/content";
 
 export default async function HomePage() {
@@ -32,22 +35,44 @@ export default async function HomePage() {
   const featured = products.filter((p) => p.featured);
   const box = products.find((p) => p.slug === "bambaska-box");
   const venue = content.gallery.slice(0, 4);
+  // While the New Year look is on, the opening greets the year instead.
+  const { festive, year } = content.season;
 
   return (
     <>
       {/* ───────────── Hero: words and a story-format video, on honey ───────────── */}
-      <section className="relative isolate overflow-hidden bg-honey-100 text-forest-800">
-        <div
-          className="waffle-pockets absolute inset-0 [mask-image:radial-gradient(90%_80%_at_75%_40%,black_20%,transparent_75%)]"
-          aria-hidden
-        />
-        <div
-          className="absolute right-[-10%] top-[8%] h-[80%] w-[70%] bg-[radial-gradient(closest-side,rgb(233_178_61/0.55),transparent)] lg:right-[-4%] lg:w-[58%]"
-          aria-hidden
-        />
+      <section
+        className={`relative isolate overflow-hidden ${
+          festive
+            ? "on-night bg-forest-900 text-cream-100"
+            : "bg-honey-100 text-forest-800"
+        }`}
+      >
+        {festive ? (
+          <FestiveSky />
+        ) : (
+          <>
+            <div
+              className="waffle-pockets absolute inset-0 [mask-image:radial-gradient(90%_80%_at_75%_40%,black_20%,transparent_75%)]"
+              aria-hidden
+            />
+            <div
+              className="absolute right-[-10%] top-[8%] h-[80%] w-[70%] bg-[radial-gradient(closest-side,rgb(233_178_61/0.55),transparent)] lg:right-[-4%] lg:w-[58%]"
+              aria-hidden
+            />
+          </>
+        )}
 
-        <div className="relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-6 px-5 pb-10 pt-24 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-14 lg:pt-28">
-          <div className="relative order-2 mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none">
+        <div
+          className={`relative mx-auto grid min-h-[100svh] max-w-7xl items-center gap-6 px-5 pb-10 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-10 lg:pb-14 ${
+            festive ? "pt-32 sm:pt-36" : "pt-24 lg:pt-28"
+          }`}
+        >
+          <div
+            className={`relative order-2 mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none ${
+              festive ? "mt-12 lg:mt-0" : ""
+            }`}
+          >
             <div className="relative lg:ml-auto lg:mr-[8%] lg:w-[min(46svh,400px)]">
               <HeroVideo
                 src={m["hero.video"]}
@@ -55,39 +80,67 @@ export default async function HomePage() {
                 label="Bambaşka Waffle’dan kısa bir video"
                 className="rise rotate-2 [--d:240ms]"
               />
-              <Sticker className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]" />
+              {festive && (
+                <SantaHat className="rise -left-8 -top-10 z-10 w-24 -rotate-[16deg] sm:w-28 lg:-left-10 lg:-top-12 lg:w-32 [--d:620ms]" />
+              )}
+              <Sticker
+                festiveYear={festive ? year : undefined}
+                className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]"
+              />
             </div>
           </div>
 
           <div className="order-1">
+            {festive && (
+              <p className="rise mb-5 text-[12px] font-bold uppercase tracking-[0.28em] text-gold-300">
+                Mutlu Yıllar · {year}
+              </p>
+            )}
             <h1 className="rise max-w-xl text-balance font-display text-[clamp(2.9rem,8vw,5.6rem)] leading-[1] tracking-tight [--d:80ms]">
-              <RichTitle text={t["home.hero.title"]} />
+              <RichTitle
+                text={festive ? t["festive.hero.title"] : t["home.hero.title"]}
+                tone={festive ? "dark" : "light"}
+              />
             </h1>
-            <p className="rise mt-6 max-w-md text-pretty text-base leading-relaxed text-ink-700 sm:text-lg [--d:300ms]">
-              {t["home.hero.lede"]}
+            <p
+              className={`rise mt-6 max-w-md text-pretty text-base leading-relaxed sm:text-lg [--d:300ms] ${
+                festive ? "text-cream-100/80" : "text-ink-700"
+              }`}
+            >
+              {festive ? t["festive.hero.lede"] : t["home.hero.lede"]}
             </p>
             <div className="rise mt-8 flex flex-wrap items-center gap-3 [--d:440ms]">
-              <Button href="/menu" variant="forest">
+              <Button href="/menu" variant={festive ? "gold" : "forest"}>
                 Menüyü Keşfet
               </Button>
-              <Button href="/menu#waffle" variant="outline" arrow={false}>
+              <Button
+                href="/menu#waffle"
+                variant={festive ? "outline-light" : "outline"}
+                arrow={false}
+              >
                 Waffle&rsquo;lar
               </Button>
             </div>
 
-            <div className="rise mt-10 flex flex-col gap-3 border-t border-forest-800/15 pt-6 text-sm text-ink-700 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 [--d:600ms]">
+            <div
+              className={`rise mt-10 flex flex-col gap-3 border-t pt-6 text-sm sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 [--d:600ms] ${
+                festive
+                  ? "border-cream-100/15 text-cream-100/80 [&_a:hover]:text-gold-300"
+                  : "border-forest-800/15 text-ink-700 [&_a:hover]:text-forest-800"
+              }`}
+            >
               <a
                 href={site.mapsLink}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 hover:text-forest-800"
+                className="inline-flex items-center gap-2.5"
               >
                 <MapPinIcon className="h-4 w-4 shrink-0 text-caramel-500" />
                 {site.addressShort}
               </a>
               <a
                 href={site.phoneHref}
-                className="inline-flex items-center gap-2.5 tabular-nums hover:text-forest-800"
+                className="inline-flex items-center gap-2.5 tabular-nums"
               >
                 <PhoneIcon className="h-4 w-4 shrink-0 text-caramel-500" />
                 {site.phone}
@@ -96,7 +149,7 @@ export default async function HomePage() {
                 href={site.instagram}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2.5 hover:text-forest-800"
+                className="inline-flex items-center gap-2.5"
               >
                 <InstagramIcon className="h-4 w-4 shrink-0 text-caramel-500" />
                 {site.instagramHandle}
@@ -106,7 +159,11 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Marquee dark words={lines(t["home.marquee"])} />
+      {festive ? (
+        <Marquee festive words={lines(withYear(t["festive.marquee"], year))} />
+      ) : (
+        <Marquee dark words={lines(t["home.marquee"])} />
+      )}
 
       {/* ───────────── Signature showcase ───────────── */}
       {featured.some((p) => p.image) && (
@@ -144,6 +201,14 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {festive && (
+        <FestiveBand
+          title={t["festive.band.title"]}
+          text={withYear(t["festive.band.desc"], year)}
+          year={year}
+        />
+      )}
 
       <IngredientStatement texts={t} media={m} />
 

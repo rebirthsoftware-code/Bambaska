@@ -1,12 +1,22 @@
 import { Accent } from "@/components/Accent";
 import { Button } from "@/components/Button";
+import { FestiveSky } from "@/components/festive/FestiveSky";
 import { SiteChrome } from "@/components/SiteChrome";
+import { getContent } from "@/lib/content";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const festive = (await getContent()).season.festive;
   return (
-    <SiteChrome>
-      <section className="relative flex min-h-[80svh] items-center overflow-hidden bg-forest-800 text-cream-100">
-        <div className="waffle-grid absolute inset-0 opacity-30" aria-hidden />
+    <SiteChrome dark>
+      <section className="on-night relative isolate flex min-h-[80svh] items-center overflow-hidden bg-forest-800 text-cream-100">
+        {festive ? (
+          <FestiveSky snow={0.8} />
+        ) : (
+          <div
+            className="waffle-grid absolute inset-0 opacity-30"
+            aria-hidden
+          />
+        )}
         <div className="relative mx-auto max-w-7xl px-5 pt-20 sm:px-8">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400">
             404

@@ -6,12 +6,22 @@ import { useEffect, useState } from "react";
 import type { ResolvedSite } from "@/lib/content";
 import { LogoLink } from "./Logo";
 
-export function Header({ site }: { site: ResolvedSite }) {
+export function Header({
+  site,
+  dark = false,
+  festive = false,
+}: {
+  site: ResolvedSite;
+  /** Every page currently opens on a dark hero (the 404 page, or the New Year look). */
+  dark?: boolean;
+  /** The New Year look is on: the logo wears its hat. */
+  festive?: boolean;
+}) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  // Only the About page opens on a full-bleed photograph.
-  const onDark = pathname === "/hakkimizda";
+  // Normally only the About page opens on a full-bleed photograph.
+  const onDark = dark || pathname === "/hakkimizda";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -43,7 +53,7 @@ export function Header({ site }: { site: ResolvedSite }) {
         }`}
       >
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
-          <LogoLink className="h-9 w-24 sm:h-10 sm:w-28" />
+          <LogoLink className="h-9 w-24 sm:h-10 sm:w-28" hat={festive} />
 
           <nav
             aria-label="Ana menü"

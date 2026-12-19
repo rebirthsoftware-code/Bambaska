@@ -39,6 +39,7 @@ export function TextsEditor({ initial }: { initial: Record<string, string> }) {
                     {f.accent &&
                       "Bir kelimeyi *yıldız* arasına alırsanız el yazısıyla görünür. "}
                     {f.list && "Her satıra bir madde yazın. "}
+                    {f.year && "{yıl} yazdığınız yere karşılanan yıl gelir. "}
                     {value !== f.value && (
                       <button
                         type="button"

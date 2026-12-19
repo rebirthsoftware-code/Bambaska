@@ -39,6 +39,16 @@ Panel `/admin` adresindedir ve telefonda ana ekrana eklenip uygulama gibi açıl
 - **Görseller:** sayfa görselleri, videolar, mekân galerisi, Instagram şeridi
 - **Bilgiler:** telefon, adres, e-posta, Instagram, harita
 
+### Yılbaşı görünümü
+
+Site, panelin **Bilgiler** sekmesindeki **Site teması** kartından üç duruma alınır:
+
+- **Otomatik** (varsayılan): yılbaşı görünümü 1 Aralık'ta açılır, 5 Ocak'tan sonra kendiliğinden kapanır.
+- **Yılbaşı**: tarih ne olursa olsun açık kalır.
+- **Normal**: kapalıdır, site her zamanki hâlindedir.
+
+Yılbaşı görünümü ayrı bir katmandır (`src/components/festive`, `public/images/yilbasi`, `globals.css` içindeki `[data-theme="yilbasi"]` kuralları); kapatıldığında sitenin her zamanki tasarımına dokunulmamış olur. Yılbaşı metinleri **Metinler** sekmesindeki **Yılbaşı** grubundan değişir.
+
 ### İçerik nerede durur?
 
 Panel her şeyi bu deponun `content` dalına yazar: `content.json` (menü, metinler, bilgiler) ve `media/` (yüklenen dosyalar). Dal ilk kayıtta kendiliğinden oluşur ve içindeki `vercel.json` sayesinde Vercel bu dal için derleme başlatmaz; yani kaydetmek derleme hakkı harcamaz. Site içeriği GitHub'dan okur ve önbelleğe alır; panelde kaydedince önbellek anında yenilenir.

@@ -31,6 +31,8 @@
   --color-caramel-500: #b75d02;
   --color-caramel-600: #94490a;
   --color-berry-500: #b3263f;
+  --color-berry-600: #8f1d32;
+  --color-berry-700: #6f1526;
 
   --color-ink-900: #1c1a15;
   --color-ink-700: #3d3a33;
@@ -333,4 +335,25 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* ───────────── Yılbaşı teması ─────────────
+   Everything below only takes effect inside [data-theme="yilbasi"], which the
+   site chrome sets while the New Year look is on, or on the theme's own
+   components. Without the attribute the regular site is untouched. */
+[data-theme="yilbasi"] {
+  /* Honey surfaces turn to snow, the handwritten accent to holly red. */
+  --color-honey-50: #fbfaf6;
+  --color-honey-100: #f3efe7;
+  --color-honey-200: #ebe5d8;
+  --color-caramel-500: #b3263f;
+  --color-caramel-600: #8f1d32;
+}
+/* On the night-green heroes the accent goes back to gold so it stays readable. */
+[data-theme="yilbasi"] .on-night {
+  --color-caramel-500: #f3cc6b;
+  --color-caramel-600: #e9b23d;
+}
+[data-theme="yilbasi"] .waffle-pockets {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect x='7' y='7' width='34' height='34' rx='8' fill='%23b3263f' fill-opacity='0.045'/%3E%3C/svg%3E");
 }

@@ -13,3 +13,7 @@ export const pairs = (value: string) =>
       ? { term: line, text: "" }
       : { term: line.slice(0, i).trim(), text: line.slice(i + 1).trim() };
   });
+
+/** Puts the year being welcomed wherever the text says {yıl}. */
+export const withYear = (value: string, year: number) =>
+  value.replace(/\{y[ıi]l\}/gi, String(year));

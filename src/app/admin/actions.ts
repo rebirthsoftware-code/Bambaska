@@ -2,7 +2,13 @@
 
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import type { Content, Photo, SiteInfo } from "@/content/schema";
+import {
+  themeSettings,
+  type Content,
+  type Photo,
+  type SiteInfo,
+  type ThemeSetting,
+} from "@/content/schema";
 import type { Category } from "@/data/menu";
 import {
   adminConfigured,
@@ -107,4 +113,13 @@ export async function saveMedia(bundle: MediaBundle) {
     "Görselleri güncelle",
     (c) => ({ media: c.media, gallery: c.gallery, instagram: c.instagram }),
   );
+}
+
+export async function saveTheme(theme: ThemeSetting) {
+  if (!themeSettings.includes(theme))
+    return { ok: false as const, error: "Geçersiz tema." };
+  return save({ theme }, "Site temasını değiştir", (c) => ({
+    theme: c.theme,
+    season: c.season,
+  }));
 }

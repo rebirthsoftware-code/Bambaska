@@ -4,7 +4,14 @@ import { Logo } from "./Logo";
  * Round brand badge: the heart-waffle mark inside a slowly turning ring of text.
  * Positioning (absolute, size) comes from `className`; the inner box is relative.
  */
-export function Sticker({ className = "" }: { className?: string }) {
+export function Sticker({
+  className = "",
+  festiveYear,
+}: {
+  className?: string;
+  /** Set while the New Year look is on: the badge turns red and greets the year. */
+  festiveYear?: number;
+}) {
   return (
     <div className={className} aria-hidden>
       <div className="relative h-full w-full">
@@ -12,7 +19,12 @@ export function Sticker({ className = "" }: { className?: string }) {
           viewBox="0 0 200 200"
           className="absolute inset-0 h-full w-full animate-sticker drop-shadow-[0_14px_22px_rgba(28,26,21,0.28)]"
         >
-          <circle cx="100" cy="100" r="100" fill="#002c07" />
+          <circle
+            cx="100"
+            cy="100"
+            r="100"
+            fill={festiveYear ? "#a3213a" : "#002c07"}
+          />
           <circle
             cx="100"
             cy="100"
@@ -37,7 +49,9 @@ export function Sticker({ className = "" }: { className?: string }) {
             style={{ fontFamily: "var(--font-manrope), sans-serif" }}
           >
             <textPath href="#sticker-ring">
-              SEN BAŞKASIN • BAMBAŞKA WAFFLE •
+              {festiveYear
+                ? `MUTLU YILLAR • HOŞ GELDİN ${festiveYear} •`
+                : "SEN BAŞKASIN • BAMBAŞKA WAFFLE •"}
             </textPath>
           </text>
         </svg>

@@ -12,6 +12,9 @@ import {
   defaultMedia,
   defaultTexts,
   type Content,
+  type Season,
+  themeSettings,
+  type ThemeSetting,
   type Photo,
   type SiteInfo,
 } from "@/content/schema";
@@ -181,6 +184,28 @@ function cleanPhotos(raw: unknown, fallback: Photo[]): Photo[] {
     );
 }
 
+/**
+ * The New Year look runs from 1 December to 5 January (Istanbul time) on
+ * "auto", and can be forced on or off from the panel.
+ */
+export function seasonFor(theme: ThemeSetting, now = new Date()): Season {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Istanbul",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+  }).formatToParts(now);
+  const part = (type: string) =>
+    Number(parts.find((p) => p.type === type)?.value);
+  const [year, month, day] = [part("year"), part("month"), part("day")];
+  const inSeason = month === 12 || (month === 1 && day <= 5);
+  return {
+    festive: theme === "yilbasi" || (theme === "auto" && inSeason),
+    // The year being welcomed: next year in the second half, this year in the first.
+    year: month >= 7 ? year + 1 : year,
+  };
+}
+
 /** Fills gaps with defaults and drops anything that is not a known, valid field. */
 export function normalizeContent(raw: unknown): Content {
   const src =
@@ -228,7 +253,13 @@ export function normalizeContent(raw: unknown): Content {
     ]),
   );
 
+  const theme = themeSettings.includes(src.theme as ThemeSetting)
+    ? (src.theme as ThemeSetting)
+    : "auto";
+
   return {
+    theme,
+    season: seasonFor(theme),
     site,
     menu: src.menu === undefined ? defaultContent.menu : cleanMenu(src.menu),
     texts,
@@ -259,7 +290,7 @@ export async function getContent(): Promise<Content> {
     return normalizeContent(await loadRaw());
   } catch (err) {
     console.error("[content] could not load, using bundled defaults", err);
-    return defaultContent;
+    return { ...defaultContent, season: seasonFor(defaultContent.theme) };
   }
 }
 
@@ -276,7 +307,11 @@ export async function saveContent(
     ...patch,
     updatedAt: new Date().toISOString(),
   });
-  const body = Buffer.from(JSON.stringify(next, null, 2) + "\n", "utf8");
+  const body = Buffer.from(
+    // The season is worked out on every read, so it is not stored.
+    JSON.stringify({ ...next, season: undefined }, null, 2) + "\n",
+    "utf8",
+  );
   if (kind === "github") {
     await writeFile(CONTENT_FILE, body, message);
   } else {
