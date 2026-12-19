@@ -1,12 +1,18 @@
 /* eslint-disable @next/next/no-img-element */
+import type { CSSProperties } from "react";
 
 /**
- * The red velvet hat worn by the logo's heart, and hung on a corner or two, while
- * the New Year look is on. It is mirrored so its opening faces down and to the
- * right: whatever wears it sits below and to the right, tucked under the fur.
- * Each place sets its own size, tilt and the shadow it throws.
+ * The red velvet hat of the New Year look. It is never laid on top of a thing:
+ * it goes behind whatever wears it, so the wearer's rounded top tucks into the
+ * fur. Each place sets its own size and tilt.
  */
-export function SantaHat({ className = "" }: { className?: string }) {
+export function SantaHat({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
     <img
       src="/images/yilbasi/hat.webp"
@@ -14,7 +20,8 @@ export function SantaHat({ className = "" }: { className?: string }) {
       width={360}
       height={298}
       decoding="async"
-      className={`pointer-events-none absolute h-auto -scale-x-100 select-none ${className}`}
+      className={`pointer-events-none absolute h-auto select-none ${className}`}
+      style={style}
       aria-hidden
     />
   );

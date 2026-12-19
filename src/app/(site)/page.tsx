@@ -73,16 +73,22 @@ export default async function HomePage() {
               festive ? "mt-12 lg:mt-0" : ""
             }`}
           >
-            <div className="relative lg:ml-auto lg:mr-[8%] lg:w-[min(46svh,400px)]">
+            <div
+              className={`relative lg:ml-auto lg:mr-[8%] lg:w-[min(46svh,400px)] ${
+                // Above the garland, so the hat on the frame is not hidden by it.
+                festive ? "z-20" : ""
+              }`}
+            >
+              {/* Before the video in the markup, so the frame's corner covers the hat's lower edge. */}
+              {festive && (
+                <SantaHat className="rise -left-[25px] -top-[64px] w-[124px] -rotate-[26deg] drop-shadow-[0_6px_8px_rgb(0_0_0/0.4)] lg:-left-[30px] lg:-top-[78px] lg:w-[150px] [--d:620ms]" />
+              )}
               <HeroVideo
                 src={m["hero.video"]}
                 poster={m["hero.poster"]}
                 label="Bambaşka Waffle’dan kısa bir video"
                 className="rise rotate-2 [--d:240ms]"
               />
-              {festive && (
-                <SantaHat className="rise -left-[34px] -top-[43px] z-10 w-28 -rotate-[24deg] drop-shadow-[6px_10px_7px_rgb(0_0_0/0.45)] lg:-left-[46px] lg:-top-[58px] lg:w-[150px] [--d:620ms]" />
-              )}
               <Sticker
                 festiveYear={festive ? year : undefined}
                 className="rise absolute -bottom-8 -left-10 h-24 w-24 sm:h-28 sm:w-28 lg:-left-16 lg:h-36 lg:w-36 [--d:520ms]"
