@@ -46,11 +46,12 @@ export function Logo({
   );
 }
 
-/** Where the heart's left lobe is in each drawing, as a share of the logo box height. */
+/** Size and place of the hat on the heart's left lobe in each drawing, in shares of the logo box height. */
 const HAT = {
-  mark: "left-[calc(50%-96cqh)] top-[-3cqh] w-[48cqh] -rotate-[16deg]",
-  heart: "left-[calc(50%-96cqh)] top-[-3cqh] w-[48cqh] -rotate-[16deg]",
-  full: "left-[calc(50%-71cqh)] top-[2cqh] w-[32cqh] -rotate-[16deg]",
+  mark: "left-[calc(50%-101cqh)] top-[-3cqh] w-[42cqh] -rotate-[12deg] drop-shadow-[0_1.5px_1.5px_rgb(0_0_0/0.5)]",
+  heart:
+    "left-[calc(50%-101cqh)] top-[-3cqh] w-[42cqh] -rotate-[12deg] drop-shadow-[0_1.5px_1.5px_rgb(0_0_0/0.5)]",
+  full: "left-[calc(50%-75.5cqh)] top-[4.5cqh] w-[28cqh] -rotate-[12deg] drop-shadow-[0_2px_2px_rgb(0_0_0/0.5)]",
 } as const;
 
 export function LogoLink({

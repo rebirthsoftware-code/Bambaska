@@ -81,7 +81,7 @@ export default async function HomePage() {
                 className="rise rotate-2 [--d:240ms]"
               />
               {festive && (
-                <SantaHat className="rise -left-8 -top-10 z-10 w-24 -rotate-[16deg] sm:w-28 lg:-left-10 lg:-top-12 lg:w-32 [--d:620ms]" />
+                <SantaHat className="rise -left-[34px] -top-[43px] z-10 w-28 -rotate-[24deg] drop-shadow-[6px_10px_7px_rgb(0_0_0/0.45)] lg:-left-[46px] lg:-top-[58px] lg:w-[150px] [--d:620ms]" />
               )}
               <Sticker
                 festiveYear={festive ? year : undefined}
