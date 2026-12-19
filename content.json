@@ -21,7 +21,7 @@
         {
           "slug": "citir-profiterol",
           "name": "Çıtır Profiterol",
-          "price": 285,
+          "price": 280,
           "description": "Belçika çikolatası, file Antep fıstığı ve file fındık ile porsiyon şeklinde servis edilir.",
           "allergens": [
             "Fıstık",
@@ -430,5 +430,5 @@
       "alt": "Waffle Bowl"
     }
   ],
-  "updatedAt": "2026-12-19T12:13:03.681Z"
+  "updatedAt": "2026-12-19T12:13:15.697Z"
 }
