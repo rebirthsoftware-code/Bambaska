@@ -70,4 +70,11 @@ Yerelde denemek için `.env.local` dosyasına `ADMIN_PASSWORD=...` ve `CONTENT_S
 
 ## Franchise formu
 
-Form bir Server Action ile sunucuda doğrulanır. `FRANCHISE_WEBHOOK_URL` ortam değişkeni tanımlıysa başvuru JSON olarak o adrese POST edilir; tanımlı değilse sunucu konsoluna yazılır. Bkz. `.env.example`.
+Form bir Server Action ile sunucuda doğrulanır ve başvuru yönetim paneline düşer: `/admin/basvurular`.
+
+- **Saklama:** Başvurular içerik dalındaki `private.enc` dosyasında tutulur. Depo herkese açık olduğu için dosya sunucudan çıkmadan şifrelenir (AES-256-GCM); depoda okunabilir kişisel veri bulunmaz.
+- **Bildirim:** Panelde Başvurular sekmesinden "Bu cihazda bildirimleri aç" ile açılır. Yeni başvuru geldiğinde kayıtlı cihazlara Web Push bildirimi gider. iPhone'da bildirim yalnızca panel ana ekrana eklenip oradan açıldığında çalışır.
+- **`PANEL_SECRET` (önerilir):** En az 32 karakterlik rastgele bir değer. Tanımlı değilse şifreleme anahtarı `GITHUB_TOKEN` değerinden türetilir; o durumda token yenilenince eski başvurular okunamaz ve bildirimler cihazlarda yeniden açılmalıdır. `PANEL_SECRET` eklendiğinde mevcut başvurular ilk kayıtta yeni anahtara taşınır.
+- **`FRANCHISE_WEBHOOK_URL` (isteğe bağlı):** Tanımlıysa başvuru ayrıca JSON olarak o adrese POST edilir.
+
+Başvuru ne panele ne de webhook adresine ulaşabilirse ziyaretçiye hata gösterilir; başvuru sessizce kaybolmaz. Bkz. `.env.example`.

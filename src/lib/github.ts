@@ -142,6 +142,44 @@ export async function writeFile(
   }
 }
 
+/**
+ * Reads a text file, lets `next` produce its new contents and writes them
+ * back. If someone else saved in between, it reads again and repeats, so
+ * nothing they wrote is lost. `next` returning null leaves the file alone.
+ */
+export async function updateFile(
+  path: string,
+  next: (current: string | null) => string | null,
+  message: string,
+): Promise<void> {
+  await ensureBranch();
+  for (let attempt = 0; ; attempt++) {
+    const existing = await readFile(path);
+    const text = next(existing?.text ?? null);
+    if (text === null) return;
+    try {
+      await gh<PutResult>(`/contents/${path}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          message,
+          branch: CONTENT_BRANCH,
+          content: Buffer.from(text, "utf8").toString("base64"),
+          ...(existing ? { sha: existing.sha } : {}),
+        }),
+      });
+      return;
+    } catch (err) {
+      if (
+        attempt < 4 &&
+        err instanceof GitHubError &&
+        (err.status === 409 || err.status === 422)
+      )
+        continue;
+      throw err;
+    }
+  }
+}
+
 /** A permanent CDN link to a file at an exact commit: correct MIME type, range requests, immutable cache. */
 export const cdnUrl = (commit: string, path: string) =>
   `https://cdn.jsdelivr.net/gh/${CONTENT_REPO}@${commit}/${path}`;

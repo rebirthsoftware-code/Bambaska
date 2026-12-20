@@ -1,6 +1,7 @@
 "use server";
 
 import { cities } from "@/data/cities";
+import { receiveApplication } from "@/lib/applications";
 
 export type FranchiseState = {
   status: "idle" | "success" | "error";
@@ -67,35 +68,50 @@ export async function submitFranchise(
     };
   }
 
-  const payload = {
-    ...data,
-    submittedAt: new Date().toISOString(),
-    source: "bambaskawaffle.com",
+  const failed: FranchiseState = {
+    status: "error",
+    message:
+      "Başvurunuz şu anda iletilemedi. Lütfen daha sonra tekrar deneyin veya bizi arayın.",
   };
 
+  // The panel is where applications go: kept there and announced on the owner's phone.
+  let kept = false;
+  try {
+    kept = await receiveApplication({
+      name: data.name,
+      phone: data.phone,
+      city: data.city,
+      email: data.email,
+      indoorArea: data.indoorArea,
+      outdoorArea: data.outdoorArea,
+      message: data.message,
+    });
+  } catch (err) {
+    console.error("[franchise] keeping the application failed", err);
+  }
+
+  // Optional second destination, for anyone who also wants them in a sheet or a mailbox.
   const webhook = process.env.FRANCHISE_WEBHOOK_URL;
   if (webhook) {
     try {
       const res = await fetch(webhook, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          ...data,
+          submittedAt: new Date().toISOString(),
+          source: "bambaskawaffle.com",
+        }),
       });
       if (!res.ok) throw new Error(`Webhook responded ${res.status}`);
+      kept = true;
     } catch (err) {
       console.error("[franchise] webhook delivery failed", err);
-      return {
-        status: "error",
-        message:
-          "Başvurunuz şu anda iletilemedi. Lütfen daha sonra tekrar deneyin veya bizi arayın.",
-      };
     }
-  } else {
-    console.info(
-      "[franchise] new application (no FRANCHISE_WEBHOOK_URL configured)",
-      payload,
-    );
   }
+
+  // Never tell an applicant it arrived when it reached nobody.
+  if (!kept) return failed;
 
   return {
     status: "success",

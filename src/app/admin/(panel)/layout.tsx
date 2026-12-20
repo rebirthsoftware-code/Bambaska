@@ -4,6 +4,7 @@ import { PanelNav } from "@/components/admin/PanelNav";
 import { Logo } from "@/components/Logo";
 import { requireAdmin } from "@/lib/auth";
 import { storeKind } from "@/lib/content";
+import { readVault } from "@/lib/vault";
 
 /** Everything here waits for the session check, so these pages cannot be instant. */
 export const instant = false;
@@ -39,6 +40,10 @@ export default function PanelLayout({
 
 async function Shell({ children }: { children: React.ReactNode }) {
   await requireAdmin();
+  // The tab bar shows how many applications are waiting; a failed read just shows none.
+  const newApplications = await readVault()
+    .then(({ vault }) => vault.applications.filter((a) => !a.read).length)
+    .catch(() => 0);
   return (
     <>
       <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-40 pt-2">
@@ -54,7 +59,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
         )}
         {children}
       </main>
-      <PanelNav />
+      <PanelNav newApplications={newApplications} />
     </>
   );
 }
